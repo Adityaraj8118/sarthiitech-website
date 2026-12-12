@@ -165,7 +165,7 @@ details p{margin:0 0 14px;color:var(--mute)}
 
 <div class="band alt"><div class="wrap">
 <h2>Internship program</h2>
-<p class="prose">A virtual, project-based program in five tracks, now open for BCA, MCA, B.Tech and M.Tech students, with BBA and MBA (Marketing) internships coming soon. You get a real project, training sessions, mentor code review and a verifiable certificate for completed work.</p>
+<p class="prose">A virtual, project-based program in five tracks, now open for BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer course students, with BBA and MBA internships coming soon. You get a real project, training sessions, mentor code review and a verifiable certificate for completed work.</p>
 <div class="grid">
 <div class="card"><h3>A real project</h3><p>A scoped problem statement, milestones, tech stack and acceptance criteria matched to your level.</p></div>
 <div class="card"><h3>Training and doubt sessions</h3><p>Live online sessions with our training team and mentors from different subject areas.</p></div>
@@ -202,7 +202,7 @@ details p{margin:0 0 14px;color:var(--mute)}
 <section class="page" id="p-programs">
 <div class="band"><div class="wrap">
 <h2>Internship tracks</h2>
-<p class="prose">Every track is 100% online and project-based. You pick one track and one duration. Currently open for <strong>BCA, MCA, B.Tech and M.Tech</strong> students. Internships for <strong>BBA and MBA (Marketing)</strong> are coming soon.</p>
+<p class="prose">Every track is 100% online and project-based. You pick one track and one duration. Currently open for <strong>BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer course</strong> students. Internships for <strong>BBA and MBA</strong> are coming soon.</p>
 <div class="grid tk" id="tracks"></div>
 <h3 style="margin-top:36px">Sample 1-month plan (Web Development)</h3>
 <p style="color:var(--mute);margin:0">Example only. Longer durations add bigger features, more reviews and a second project.</p>
@@ -222,7 +222,7 @@ details p{margin:0 0 14px;color:var(--mute)}
 <h2>How the internship works</h2>
 <div class="steps" id="steps"></div>
 <h3 style="margin-top:36px">Who can apply</h3>
-<div class="grid"><div class="card"><span class="tag">Open now</span><h3>BCA, MCA, B.Tech and M.Tech</h3><p>Students and recent graduates of these courses, aged 18 or older, who know the basics of their chosen track.</p></div><div class="card"><span class="tag" style="background:var(--pink);color:#fff">Coming soon</span><h3>BBA and MBA (Marketing)</h3><p>A marketing internship track for BBA and MBA students is being planned. Dates and details will be announced on this website and our LinkedIn page.</p></div></div>
+<div class="grid"><div class="card"><span class="tag">Open now</span><h3>BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer courses</h3><p>Students and recent graduates of these courses, aged 18 or older, who know the basics of their chosen track.</p></div><div class="card"><span class="tag" style="background:var(--pink);color:#fff">Coming soon</span><h3>BBA and MBA</h3><p>Internships for BBA and MBA students are being planned. Dates and details will be announced on this website and our LinkedIn page.</p></div></div>
 <h3 style="margin-top:36px">To complete the program</h3>
 <div class="grid">
 <div class="card"><h3>75% attendance</h3><p>Of the scheduled training and review sessions.</p></div>
@@ -267,7 +267,7 @@ details p{margin:0 0 14px;color:var(--mute)}
 <div class="band"><div class="wrap prose">
 <h2>Contact</h2>
 <div class="grid">
-<div class="card"><h3>Office</h3><p>SarthiiTECH Solutions<br>Mahodipur Premises, Near Mathura Public School<br>Mahodipur, Siwan, Bihar 841226, India</p></div>
+<div class="card"><h3>Office</h3><p style="font-size:14px">Siwan, Bihar, India</p></div>
 <div class="card"><h3>Email</h3><p><span class="tbd">TBD</span></p></div>
 <div class="card"><h3>LinkedIn</h3><p><a href="https://www.linkedin.com/company/104817126/" target="_blank" rel="noopener">SarthiiTECH on LinkedIn</a></p></div>
 </div>
@@ -339,7 +339,7 @@ details p{margin:0 0 14px;color:var(--mute)}
 </main>
 
 <footer class="band"><div class="wrap">
-<div><a class="logo" href="#home" style="font-size:22px">Sarthii<b style="color:var(--sky)">TECH</b></a><p>SarthiiTECH Solutions<br>Udyam: UDYAM-BR-35-0029073<br>Mahodipur, Siwan, Bihar 841226</p></div>
+<div><a class="logo" href="#home" style="font-size:22px">Sarthii<b style="color:var(--sky)">TECH</b></a><p>SarthiiTECH Solutions<br>Udyam: UDYAM-BR-35-0029073</p></div>
 <div><strong>Company</strong><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/company/104817126/" target="_blank" rel="noopener">SarthiiTECH on LinkedIn</a></div>
 <div><strong>Internships</strong><a href="#programs">Tracks</a><a href="#how">How it works</a><a href="#verify">Verify certificate</a></div>
 <div><strong>Policies</strong><a href="#terms">Terms and Conditions</a><a href="#refund">Refund Policy</a><a href="#privacy">Privacy Notice</a></div>
@@ -351,7 +351,7 @@ const why=[["Builders who teach","The people who train you write and review code
 document.getElementById('why').innerHTML=why.map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
 const tech=["HTML","CSS","JavaScript","React","Node.js","Python","Django","Flask","SQL","MongoDB","Pandas","Power BI","Scikit-learn","TensorFlow","Flutter","Git","GitHub"];
 const mq=tech.map(t=>`<span>${t}</span><i>/</i>`).join('');document.getElementById('mq1').innerHTML=mq;document.getElementById('mq2').innerHTML=mq;
-const faq=[["Is the internship online?","Yes. Training sessions, doubt sessions, project work and code review are all online."],["Is there a stipend?","No. This is a training program, and there is no stipend."],["Is there a fee?","The fee is not announced yet. When it is, the exact amount, what it covers and the refund policy will be shown on this website before you apply."],["Do you guarantee a job or placement?","No. We do not promise a job, placement or academic credit. You get real project experience, code review and a verifiable certificate for completed work."],["Who can apply?","Right now, BCA, MCA, B.Tech and M.Tech students and recent graduates aged 18 or older. Internships for BBA and MBA (Marketing) students are coming soon."],["How can someone check my certificate?","Every certificate has a unique ID. Anyone can enter it on our Verify certificate page."],["Who owns the project I build?","You own your code. We may show it as a showcase with credit to you, and we never sell it without a separate written agreement."]];
+const faq=[["Is the internship online?","Yes. Training sessions, doubt sessions, project work and code review are all online."],["Is there a stipend?","No. This is a training program, and there is no stipend."],["Is there a fee?","The fee is not announced yet. When it is, the exact amount, what it covers and the refund policy will be shown on this website before you apply."],["Do you guarantee a job or placement?","No. We do not promise a job, placement or academic credit. You get real project experience, code review and a verifiable certificate for completed work."],["Who can apply?","Right now, students and recent graduates of BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer courses, aged 18 or older. Internships for BBA and MBA students are coming soon."],["How can someone check my certificate?","Every certificate has a unique ID. Anyone can enter it on our Verify certificate page."],["Who owns the project I build?","You own your code. We may show it as a showcase with credit to you, and we never sell it without a separate written agreement."]];
 document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 const plan=[["Week 1","Setup, Git and GitHub, HTML and CSS layout, project brief"],["Week 2","JavaScript, responsive design, first milestone review"],["Week 3","Framework, API data, core features, code review"],["Week 4","Testing, deploy, final demo and evaluation"]];
 document.getElementById('plan').innerHTML=plan.map(p=>`<div><i>${p[0]}</i><span>${p[1]}</span></div>`).join('');
