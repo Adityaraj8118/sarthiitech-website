@@ -2,7 +2,10 @@
 
 Official website of SarthiiTECH Solutions: IT services and a virtual, project-based internship program.
 
-Static site: a single `index.html`, no build step. Served with GitHub Pages from the `main` branch.
+Static site: `index.html` plus libraries in `assets/vendor/`, no build step. Served with GitHub Pages from the `main` branch.
+
+- What changed and when: see `CHANGELOG.md`.
+- Older versions are kept in `previous-version/` (see its README).
 
 ## Edit locally
 Open `index.html` in a browser. Pages are sections switched by the URL hash (`#services`, `#programs`, `#verify`, ...).

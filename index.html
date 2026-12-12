@@ -53,11 +53,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 #intro div{display:flex;align-items:center;gap:14px;font-family:Comfortaa,sans-serif;font-weight:700;font-size:clamp(26px,4vw,40px);color:var(--sky)}
 #intro img{width:64px;height:64px}
 #wipe{position:fixed;inset:0;z-index:90;background:var(--grad);transform:translateY(100%);pointer-events:none}
-#cur,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:120;border-radius:50%;transform:translate(-50%,-50%);opacity:0}
-#cur{width:6px;height:6px;background:var(--acc)}
-#ring{width:38px;height:38px;border:1.5px solid rgba(127,209,189,.55);transition:width .3s,height .3s,background .3s}
-#ring.big{width:74px;height:74px;background:rgba(127,209,189,.08)}
-@media(pointer:coarse){#cur,#ring{display:none}}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .6s}
 body:not(.home) #gl{opacity:.2}
 main,footer{position:relative;z-index:1}
@@ -151,7 +146,6 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 <body class="home">
 <div id="intro" aria-hidden="true"><div><img src="assets/icon.png" alt=""><span>SarthiiTECH</span></div></div>
 <div id="wipe" aria-hidden="true"></div>
-<div id="cur" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 <header id="hdr"><div class="draft">This website is under development. Some details are still being finalised.</div><div class="wrap">
 <a class="brand" href="#home"><img src="assets/icon.png" alt=""><span>SarthiiTECH <small>Solutions</small></span></a>
@@ -467,10 +461,7 @@ const hdr=$('#hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',s
 $('#menu').addEventListener('click',()=>{const o=hdr.classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
 
 /* ---------- cursor, magnetic, card spotlight ---------- */
-if(FINE&&!RM){const cur=$('#cur'),ring=$('#ring');let mx=-99,my=-99,rx=-99,ry=-99;cur.style.opacity=ring.style.opacity=1;
-addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cur.style.transform=`translate(${mx-3}px,${my-3}px)`});
-const loop=()=>{rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.transform=`translate(${rx-ring.offsetWidth/2}px,${ry-ring.offsetHeight/2}px)`;requestAnimationFrame(loop)};loop();
-document.addEventListener('pointerover',e=>{ring.classList.toggle('big',!!e.target.closest('a,button,summary,.card,.tp'))});
+if(FINE&&!RM){
 $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>{b.style.transform='';})});
 document.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})}
 
