@@ -52,7 +52,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 #intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center}
 #intro div{display:flex;align-items:center;gap:14px;font-family:Comfortaa,sans-serif;font-weight:700;font-size:clamp(26px,4vw,40px);color:var(--sky)}
 #intro img{width:64px;height:64px}
-#wipe{position:fixed;inset:0;z-index:90;background:var(--grad);transform:translateY(100%);pointer-events:none}
+#wipe{position:fixed;inset:0;z-index:90;background:var(--grad);visibility:hidden;pointer-events:none}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .6s}
 body:not(.home) #gl{opacity:.2}
 main,footer{position:relative;z-index:1}
@@ -86,13 +86,13 @@ main,footer{position:relative;z-index:1}
 .stats b{display:block;font-size:clamp(48px,6vw,80px);font-weight:300;line-height:1;margin-bottom:8px}
 .stats span{color:var(--mute)}
 .hz{overflow:hidden}
-.hz-row{display:flex;gap:24px;width:max-content;padding-right:5vw;margin-top:40px}
-.tp{width:min(78vw,520px);min-height:440px;display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:34px;position:relative;overflow:hidden}
+.hz-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;max-width:1240px;margin:40px auto 0}
+.tp{min-height:400px;display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:34px;position:relative;overflow:hidden}
 .tp .code{font-family:"JetBrains Mono",monospace;font-size:64px;font-weight:600;line-height:1;margin-bottom:auto}
 .tp ul{margin:14px 0 18px;padding-left:18px;color:var(--mute)}
 .tp em{font-style:normal;font-size:14px;color:var(--sky)}
 .tp::before{content:"";position:absolute;width:260px;height:260px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(circle,rgba(121,182,220,.22),transparent 70%)}
-@media(max-width:900px){.hz-row{width:auto;flex-direction:column;padding:0}.tp{width:100%;min-height:0}.tp .code{margin-bottom:24px}}
+@media(max-width:900px){.tp{min-height:0}.tp .code{margin-bottom:24px}}
 .proc{position:relative;display:grid;gap:34px;padding-left:46px;margin-top:40px}
 .proc svg{position:absolute;left:12px;top:0;height:100%;width:4px;overflow:visible}
 .proc .st{position:relative}
@@ -471,7 +471,7 @@ let gl=null;
 function initThree(){
 const cv=$('#gl');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
 R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.5:1.75));
-const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x0a1720,10,24);
+const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x0a1720,16,36);
 const cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,12);
 sc.add(new THREE.AmbientLight(0x9fc7d6,.5));
 const dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(3,5,6);sc.add(dl);
@@ -489,9 +489,25 @@ const h=new THREE.Vector3(x,y,z);
 m.userData={h,q:new THREE.Quaternion(),d:h.clone().add(new THREE.Vector3(rnd(-.6,.6),rnd(-.6,.6),rnd(-.6,.6))).normalize().multiply(new THREE.Vector3(1.3,1,.3)),sp:new THREE.Vector3(rnd(-2,2),rnd(-2,2),rnd(-2,2))};
 root.add(m);pcs.push(m)}
 const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,1),new THREE.MeshBasicMaterial({color:0x7fd1bd,wireframe:true,transparent:true,opacity:.8}));root.add(core);
-const N=MOB?700:1500,pos=new Float32Array(N*3);for(let i=0;i<N;i++){const r=rnd(5,18),t=rnd(0,Math.PI*2),ph=Math.acos(rnd(-1,1));pos[i*3]=r*Math.sin(ph)*Math.cos(t);pos[i*3+1]=r*Math.sin(ph)*Math.sin(t)*.6;pos[i*3+2]=r*Math.cos(ph)-6}
-const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
-const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xb6e4dd,size:.05,transparent:true,opacity:.65,depthWrite:false}));sc.add(pts);
+/* DNA helix */
+const dna=new THREE.Group();const HN=MOB?70:120,hp=[],hc=[],rp=[];const len=26,rad=1.4,turns=4.5;
+for(let k=0;k<2;k++)for(let i=0;i<HN;i++){const t=i/(HN-1),a=t*turns*Math.PI*2+k*Math.PI;hp.push(-len/2+t*len,Math.cos(a)*rad,Math.sin(a)*rad);const c=(k?cB:cA);hc.push(c.r,c.g,c.b);if(k===0&&i%4===0){const a2=a+Math.PI;rp.push(-len/2+t*len,Math.cos(a)*rad,Math.sin(a)*rad,-len/2+t*len,Math.cos(a2)*rad,Math.sin(a2)*rad)}}
+const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(hp,3));hg.setAttribute('color',new THREE.Float32BufferAttribute(hc,3));
+dna.add(new THREE.Points(hg,new THREE.PointsMaterial({size:.12,vertexColors:true,transparent:true,opacity:.9,depthWrite:false})));
+const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(rp,3));
+dna.add(new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0x79b6dc,transparent:true,opacity:.35})));
+dna.position.set(0,-1.2,-6);dna.rotation.z=-.18;sc.add(dna);
+/* moving network */
+const NN=MOB?34:64,np=new Float32Array(NN*3),nv=[];for(let i=0;i<NN;i++){np[i*3]=rnd(-13,13);np[i*3+1]=rnd(-7,7);np[i*3+2]=rnd(-11,-4);nv.push(rnd(-.012,.012),rnd(-.01,.01),rnd(-.006,.006))}
+const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.BufferAttribute(np,3));
+const pts=new THREE.Points(ng,new THREE.PointsMaterial({color:0xb6e4dd,size:.09,transparent:true,opacity:.8,depthWrite:false}));sc.add(pts);
+const MAXL=NN*6,lp=new Float32Array(MAXL*6),lc=new Float32Array(MAXL*6),lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(lp,3));lg.setAttribute('color',new THREE.BufferAttribute(lc,3));
+const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.8,depthWrite:false}));sc.add(lines);
+const bgc=new THREE.Color(0x0a1720),lcol=new THREE.Color(0x7fd1bd),tc=new THREE.Color();
+function net(){let n=0;for(let i=0;i<NN;i++){for(let k=0;k<3;k++){np[i*3+k]+=nv[i*3+k]}if(Math.abs(np[i*3])>13)nv[i*3]*=-1;if(Math.abs(np[i*3+1])>7)nv[i*3+1]*=-1;if(np[i*3+2]>-4||np[i*3+2]<-11)nv[i*3+2]*=-1}
+for(let i=0;i<NN&&n<MAXL;i++)for(let j=i+1;j<NN&&n<MAXL;j++){const dx=np[i*3]-np[j*3],dy=np[i*3+1]-np[j*3+1],dz=np[i*3+2]-np[j*3+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d<3.4){tc.copy(bgc).lerp(lcol,1-d/3.4);lp.set([np[i*3],np[i*3+1],np[i*3+2],np[j*3],np[j*3+1],np[j*3+2]],n*6);lc.set([tc.r,tc.g,tc.b,tc.r,tc.g,tc.b],n*6);n++}}
+lg.setDrawRange(0,n*2);lg.attributes.position.needsUpdate=true;lg.attributes.color.needsUpdate=true;ng.attributes.position.needsUpdate=true}
+net();
 const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
 const ms={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{ms.tx=e.clientX/innerWidth-.5;ms.ty=e.clientY/innerHeight-.5});
 /* layer twist like a puzzle cube */
@@ -507,7 +523,7 @@ for(const p of pcs){const u=p.userData,h=u.hT||u.h,q=u.qT||u.q;tmp.copy(h).multi
 core.scale.setScalar(.001+e*1.5);core.rotation.set(t*.6,t*.8,0);
 root.position.set(S3.x+ms.x*.4,S3.y-ms.y*.3+Math.sin(t*.8)*.08,0);root.scale.setScalar(S3.s);
 root.rotation.set(.5+ms.y*.5,t*(RM?0:.18)+S3.ry+ms.x*.7,0);
-pts.rotation.y=t*.02+scrollY*.00025;pts.rotation.x=scrollY*.0001;
+if(!RM)net();dna.rotation.x=t*.35;dna.position.x=Math.sin(t*.15)*1.5;pts.rotation.y=lines.rotation.y=scrollY*.00015;
 p1.position.x=-5+ms.x*6;p2.position.y=-2-ms.y*6;
 R.render(sc,cam);if(run&&!RM)requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
@@ -520,15 +536,13 @@ function homeFX(){if(!hasG||RM)return;
 gsap.timeline({scrollTrigger:{trigger:'#p-home',start:'top top',end:'bottom bottom',scrub:1.2,onUpdate:()=>gl&&gl.redraw()}})
 .to(S3,{x:0,y:0,e:1,ry:Math.PI,s:MOB?.8:1.1,duration:1})
 .to(S3,{e:.2,x:MOB?0:-3,ry:Math.PI*1.6,s:MOB?.6:.85,duration:1})
-.to(S3,{e:.7,x:MOB?0:3,ry:Math.PI*2.3,s:1,duration:1.4})
+.to(S3,{e:.35,x:MOB?0:3.6,ry:Math.PI*2.3,s:.8,duration:1.4})
 .to(S3,{e:0,x:0,y:MOB?0:.4,ry:Math.PI*3,s:MOB?.6:.8,duration:1});
 $$('#p-home .split').forEach((el,i)=>{if(el.closest('.hero'))return;gsap.from(el.querySelectorAll('.w>span'),{yPercent:115,rotate:4,duration:1,ease:'power4.out',stagger:.035,scrollTrigger:{trigger:el,start:'top 88%'}})});
 $$('#p-home .fade').forEach(el=>{if(el.closest('.hero'))return;gsap.from(el,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}})});
-['#svc-home>.card','.why>div','.proc .st','#faq details','.stats>div'].forEach(q=>{gsap.set(q,{y:60,opacity:0});ScrollTrigger.batch(q,{start:'top 90%',onEnter:b=>gsap.to(b,{y:0,opacity:1,duration:1,ease:'power3.out',stagger:.1,overwrite:true})})});
+['#svc-home>.card','#hzrow>.tp','.why>div','.proc .st','#faq details','.stats>div'].forEach(q=>{gsap.set(q,{y:60,opacity:0});ScrollTrigger.batch(q,{start:'top 90%',onEnter:b=>gsap.to(b,{y:0,opacity:1,duration:1,ease:'power3.out',stagger:.1,overwrite:true})})});
 $$('.stats b').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'',o={v:0};ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:1.8,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v)+s})})});
 gsap.to('#pline',{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#proc',start:'top 70%',end:'bottom 60%',scrub:true}});
-const mm=gsap.matchMedia();mm.add('(min-width:901px)',()=>{const r=$('#hzrow');gsap.to(r,{x:()=>-(r.scrollWidth-innerWidth+innerWidth*.05),ease:'none',scrollTrigger:{trigger:'#tracksec',start:'top top',end:()=>'+='+(r.scrollWidth-innerWidth*.6),pin:true,scrub:1,invalidateOnRefresh:true}});
-gsap.from('.tp',{rotateY:-18,transformPerspective:900,stagger:.08,scrollTrigger:{trigger:'#tracksec',start:'top 60%',end:'top top',scrub:true}})});
 const m1=gsap.to('#mq1',{xPercent:-50,repeat:-1,duration:38,ease:'none'}),m2=gsap.fromTo('#mq2',{xPercent:-50},{xPercent:0,repeat:-1,duration:44,ease:'none'});
 ScrollTrigger.create({onUpdate:s=>{const v=Math.min(Math.abs(s.getVelocity())/400,5);gsap.to([m1,m2],{timeScale:1+v,duration:.3,overwrite:true});gsap.to([m1,m2],{timeScale:1,duration:1.2,delay:.3})}});
 gsap.to('.hero .copy',{y:-120,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
@@ -546,7 +560,8 @@ const pages=['home','services','programs','how','about','verify','contact','term
 function apply(p){$$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));document.body.classList.toggle('home',p==='home');hdr.classList.remove('open');
 if(lenis)lenis.scrollTo(0,{immediate:true,force:true});window.scrollTo(0,0);if(hasG){ScrollTrigger.refresh();if(p!=='home'&&!RM)gsap.from(`#p-${p} .band .wrap>*`,{y:40,opacity:0,duration:.9,stagger:.07,ease:'power3.out',delay:.1})}}
 function show(){const h=location.hash.slice(1),p=pages.includes(h)?h:'home';if(first||RM||!hasG){first=false;apply(p);return}
-gsap.timeline().set('#wipe',{yPercent:100}).to('#wipe',{yPercent:0,duration:.45,ease:'power3.in'}).add(()=>apply(p)).to('#wipe',{yPercent:-100,duration:.6,ease:'power3.out'})}
+gsap.killTweensOf('#wipe');gsap.timeline({onComplete:()=>gsap.set('#wipe',{visibility:'hidden',y:0,yPercent:100})}).set('#wipe',{visibility:'visible',y:0,yPercent:100}).to('#wipe',{yPercent:0,duration:.4,ease:'power3.in'}).add(()=>{try{apply(p)}catch(err){console.warn(err)}}).to('#wipe',{yPercent:-100,duration:.55,ease:'power3.out'})}
+
 addEventListener('hashchange',show);show();
 homeFX();heroIn();
 if(location.hash&&location.hash!=='#home'&&$('#intro'))$('#intro').remove();
