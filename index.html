@@ -303,6 +303,7 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 <div class="card"><h3>75% attendance</h3><p>Of the scheduled training and review sessions.</p></div>
 <div class="card"><h3>80% milestones</h3><p>Of your project milestones submitted on time.</p></div>
 <div class="card"><h3>60 / 100 score</h3><p>On the final project evaluation rubric.</p></div>
+<div class="card"><h3>LinkedIn post</h3><p>Within 14 days of the end: a public post showing your project, tagging SarthiiTECH. Needed for the certificate.</p></div>
 </div>
 <div class="note" style="margin-top:24px">You must be 18 or older to apply.</div>
 </div></div>
@@ -367,11 +368,11 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 <h3>6. Your commitments</h3>
 <ol><li>Attend at least 75% of scheduled sessions and submit at least 80% of milestones on time.</li><li>Do your own work. You may use libraries, documentation and AI tools, but you must be able to explain your code. Copied or unexplained work may be marked incomplete.</li><li>Behave respectfully with mentors and other interns. Harassment, abuse or cheating can lead to removal from the Program.</li><li>Keep confidential any client information or private code you are shown.</li></ol>
 <h3>7. Certificate and LOR</h3>
-<p>A completion certificate is issued only when you meet the completion criteria (75% attendance, 80% milestones, 60/100 final score). Each certificate has a unique ID that can be checked on our <a href="#verify">verification page</a>. A Letter of Recommendation is given only for strong, verified performance and is written from your actual work. We never backdate or inflate certificates or letters.</p>
+<p>A completion certificate is issued only when you meet the completion criteria (75% attendance, 80% milestones, 60/100 final score) <b>and</b> publish the LinkedIn post described in section 9. Each certificate has a unique ID that can be checked on our <a href="#verify">verification page</a>. A Letter of Recommendation is given only for strong, verified performance and is written from your actual work. We never backdate or inflate certificates or letters.</p>
 <h3>8. Ownership of your project</h3>
-<p>You own the code you write for your project. You give SarthiiTECH a non-exclusive, royalty-free licence to show your project (with credit to you) on our website, LinkedIn and portfolio. We will not sell your project or use it for a client without a separate written agreement with you. Starter code or client material that we provide stays ours or our client's.</p>
-<h3>9. Social media</h3>
-<p>We may invite you to share your project or certificate on LinkedIn and tag SarthiiTECH. This is optional and is not a condition for receiving your certificate.</p>
+<p>You own the code and work you create in your project. SarthiiTECH owns its training material, problem statements, starter code and templates. You give SarthiiTECH a free, non-exclusive, permanent right to show your project, with your name as the creator, on our website, LinkedIn, GitHub and in marketing, as an example of student work. You can ask us to stop showing it in future by writing to us. We will not sell, license or use your project for paid client work unless you agree in a separate written agreement that states your credit and any payment to you.</p>
+<h3>9. LinkedIn post (required for certificate)</h3>
+<p><b>A LinkedIn post is a condition for your completion certificate. Please read this before you pay.</b> Within 14 days after your Program ends, you must publish one public LinkedIn post that shows your project (a short demo video of your running project and/or a screenshot), tag the SarthiiTECH LinkedIn page in it, and send us the post link. We issue your certificate after we receive the link. If you do not post, you can still finish the Program and get mentor feedback, but no certificate is issued, and this is not a reason for a refund. During the Program you may also post videos of your code running; this is optional. Never show passwords, API keys, other students' details or our paid training material in a post. Your post must be honest and in your own words: we will never ask you for a positive review, rating or testimonial.</p>
 <h3>10. Leaving or removal</h3>
 <p>You can leave the Program at any time by writing to us. We may remove an intern for serious breach of these terms, after giving a chance to explain. Refunds in these cases follow the Refund Policy.</p>
 <h3>11. Your data</h3>
@@ -392,6 +393,7 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 <li><strong>Within 7 days of the start date:</strong> full refund if you withdraw, no questions asked.</li>
 <li><strong>If we cancel or do not deliver the Program:</strong> full refund, whenever it happens.</li>
 <li><strong>After 7 days from the start date:</strong> no refund, except for point 2.</li>
+<li><strong>LinkedIn post:</strong> not publishing the LinkedIn post (Terms, section 9) is not a reason for a refund.</li>
 <li><strong>How:</strong> write to us with your Intern ID and receipt number. Approved refunds are paid to the original payment method within 7 working days, and you get a written confirmation.</li>
 </ol>
 </div></div></section>
@@ -405,9 +407,9 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 <h3>Why</h3>
 <p>To review applications, run the Program, issue and verify certificates, keep fee and refund records, and contact you about the Program. We ask for your consent in the application form.</p>
 <h3>Who sees it</h3>
-<p>Only the SarthiiTECH team and mentors who run your batch. We never sell your data or share it for marketing. The verification page shows only your name, track and dates for a certificate ID.</p>
+<p>Only the SarthiiTECH team and mentors who run your batch. We never sell your data or share it for marketing. The verification page shows only your name, track and dates for a certificate ID. Your LinkedIn post about your project is public because you publish it. This Program is only for people aged 18 or older; we do not knowingly collect data of anyone under 18.</p>
 <h3>How long we keep it</h3>
-<p>Applications not selected: deleted after 6 months. Intern records and certificate register: kept to verify certificates and for legal and tax records, then deleted.</p>
+<p>Applications not selected: deleted after 6 months. Intern data (contact, college, project, scores): 1 year after your Program ends, then deleted. Certificate verification record (ID, name, track, dates): kept so employers can verify your certificate; you can ask us to delete it earlier. Payment and refund records: as long as tax law requires.</p>
 <h3>Your rights</h3>
 <p>You can ask to see, correct or delete your data, or withdraw consent, by writing to us. <span class="tbd">TBD email</span></p>
 </div></div></section>
@@ -425,7 +427,7 @@ const why=[["Builders who teach","The people who train you write and review code
 document.getElementById('why').innerHTML=why.map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
 const tech=["HTML","CSS","JavaScript","React","Node.js","Python","Django","Flask","SQL","MongoDB","Pandas","Power BI","Scikit-learn","TensorFlow","Flutter","Git","GitHub"];
 
-const faq=[["Is the internship online?","Yes. Training sessions, doubt sessions, project work and code review are all online."],["Is there a stipend?","No. This is a training program, and there is no stipend."],["Is there a fee?","The fee is not announced yet. When it is, the exact amount, what it covers and the refund policy will be shown on this website before you apply."],["Do you guarantee a job or placement?","No. We do not promise a job, placement or academic credit. You get real project experience, code review and a verifiable certificate for completed work."],["Who can apply?","Right now, students and recent graduates of BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer courses, aged 18 or older. Internships for BBA and MBA students are coming soon."],["How can someone check my certificate?","Every certificate has a unique ID. Anyone can enter it on our Verify certificate page."],["Who owns the project I build?","You own your code. We may show it as a showcase with credit to you, and we never sell it without a separate written agreement."]];
+const faq=[["Is the internship online?","Yes. Training sessions, doubt sessions, project work and code review are all online."],["Is there a stipend?","No. This is a training program, and there is no stipend."],["Is there a fee?","The fee is not announced yet. When it is, the exact amount, what it covers and the refund policy will be shown on this website before you apply."],["Do you guarantee a job or placement?","No. We do not promise a job, placement or academic credit. You get real project experience, code review and a verifiable certificate for completed work."],["Who can apply?","Right now, students and recent graduates of BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer courses, aged 18 or older. Internships for BBA and MBA students are coming soon."],["Do I need to post on LinkedIn?","Yes, for the certificate. Within 14 days after your program ends, post your project (demo video or screenshot) on LinkedIn, tag SarthiiTECH and send us the link. Write it honestly, in your own words."],["Who owns my project code?","You do. We only ask for the right to show it as student work, with your name. We never sell it or use it for a client without a separate written agreement with you."],["How can someone check my certificate?","Every certificate has a unique ID. Anyone can enter it on our Verify certificate page."],["Who owns the project I build?","You own your code. We may show it as a showcase with credit to you, and we never sell it without a separate written agreement."]];
 document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 const plan=[["Week 1","Setup, Git and GitHub, HTML and CSS layout, project brief"],["Week 2","JavaScript, responsive design, first milestone review"],["Week 3","Framework, API data, core features, code review"],["Week 4","Testing, deploy, final demo and evaluation"]];
 document.getElementById('plan').innerHTML=plan.map(p=>`<div><i>${p[0]}</i><span>${p[1]}</span></div>`).join('');
