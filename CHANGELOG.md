@@ -1,10 +1,15 @@
 # Changelog
 
-## v3, 12 Dec 2026 (live)
+## v4, 14 Dec 2026 (live)
+- New Projects page and a projects section on Home: AI-driven attendance system, FazalERP, SangamStays, Smart Daily Planner and TaskBell, AI Trading Chart Transcriber, Tohfa restaurant website, and Sonu Kumar's VidZicAI, AI-Powered Financial Dashboard, Fruit Sales Dashboard, Crypto Wallet and Video Generation.
+- On tall phone screens the empty space above the headline now shows the 3D cube and a moving strip of our projects.
+
+## v3, 12 Dec 2026
 - Fixed: clicking Services, Internships, About, Verify certificate or Contact showed a blank blue screen.
 - Internship tracks are now a grid (3 + 3), no sideways movement while scrolling.
 - Background: moving DNA helix and a live connecting network instead of plain dots.
 - Custom cursor circle removed.
+- Backup kept in `previous-version/v3-2026-12-12/`.
 
 ## v2, 12 Dec 2026
 - Full redesign: calm dark theme in the logo colours.

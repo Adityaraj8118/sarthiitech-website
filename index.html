@@ -57,6 +57,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 body:not(.home) #gl{opacity:.2}
 main,footer{position:relative;z-index:1}
 .hero{min-height:100svh;display:flex;align-items:center;padding-top:130px;overflow:hidden}
+@media(orientation:portrait){.hero{align-items:flex-end;padding-bottom:110px}.hero .copy{max-width:none}}
+.hstrip{display:none;overflow:hidden;margin:0 0 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.hs-row{display:flex;gap:16px;width:max-content;animation:hs 40s linear infinite}
+.hs-row a{display:block;width:280px;flex:none;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--glass);text-decoration:none}
+.hs-row a svg{display:block;width:100%;height:auto}
+.hs-row a span{display:block;padding:10px 14px;font-size:15px;font-weight:500}
+.hs-row a small{display:block;padding:0 14px 12px;color:var(--mute);font-size:13px}
+@keyframes hs{to{transform:translateX(-50%)}}
+@media(orientation:portrait) and (min-height:900px){.hstrip{display:block}}
+@media(prefers-reduced-motion:reduce){.hs-row{animation:none}}
 .hero .wrap{width:100%}
 .hero .copy{max-width:720px}
 .lead{font-size:clamp(17px,1.6vw,20px);color:#b7c8cf;max-width:36em}
@@ -81,6 +91,20 @@ main,footer{position:relative;z-index:1}
 .card p{color:var(--mute);margin:0}
 .card .ic{width:44px;height:44px;margin-bottom:18px;display:block}
 .tag{display:inline-block;font-size:13px;background:#183447;color:var(--sky);border-radius:99px;padding:3px 12px;margin:0 6px 8px 0;font-weight:600}
+.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:36px}
+.pc{display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:border-color .4s,transform .4s}
+.pc:hover{border-color:#3c6273;transform:translateY(-4px)}
+.pc svg{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.pc .b{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc h3{font-size:22px;font-weight:500;margin:0}
+.pc p{color:var(--mute);margin:0}
+.pc .by{font-size:14px;color:var(--sky)}
+.pc .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pc .tg span{font-size:13px;border:1px solid #2c4b5c;border-radius:99px;padding:2px 10px;color:#c3d3d8}
+.pc .ln{margin-top:auto;padding-top:12px;display:flex;gap:16px;flex-wrap:wrap}
+.pc .ln a{color:var(--acc);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.pc .ln a:hover{text-decoration:underline}
+.pc .ln em{font-style:normal;font-size:14px;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .stats div{background:rgba(10,23,32,.92);padding:34px 28px}
 .stats b{display:block;font-size:clamp(48px,6vw,80px);font-weight:300;line-height:1;margin-bottom:8px}
@@ -140,6 +164,7 @@ footer strong{color:var(--ink)}
 footer .brand{display:inline-flex;margin-bottom:10px}
 .big-foot{font-family:Comfortaa,sans-serif;font-weight:700;font-size:clamp(44px,12.5vw,180px);line-height:1.1;color:transparent;-webkit-text-stroke:1px #2a5064;text-align:center;margin:50px 0 0;white-space:nowrap;overflow:hidden}
 @media(max-width:480px){.brand small{display:none}body.home #gl{opacity:.6}}
+@media(orientation:portrait){.hero .copy{max-width:none}}
 @media(prefers-reduced-motion:reduce){.aurora,.scroll-hint span{animation:none}#intro{display:none}}
 </style>
 </head>
@@ -151,13 +176,14 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 <a class="brand" href="#home"><img src="assets/icon.png" alt=""><span>SarthiiTECH <small>Solutions</small></span></a>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav">
-<a href="#home">Home</a><a href="#services">Services</a><a href="#programs">Internships</a><a href="#about">About</a><a href="#verify">Verify certificate</a><a href="#contact">Contact</a>
+<a href="#home">Home</a><a href="#services">Services</a><a href="#programs">Internships</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#verify">Verify certificate</a><a href="#contact">Contact</a>
 </nav>
 </div></header>
 
 <main>
 <section class="page on" id="p-home">
 <div class="band hero"><div class="aurora"></div><div class="wrap"><div class="copy">
+<div class="hstrip" aria-label="Some of our projects"><div class="hs-row" id="hsrow"></div></div>
 <div class="kick">IT services and internships</div>
 <h1 class="split">We build <span class="gt scr" id="scr">websites</span><br>and train the developers of tomorrow.</h1>
 <p class="lead fade">SarthiiTECH is an Indian IT company. We build websites, web and mobile apps, and data and AI solutions, and we run a virtual, project-based internship program where students learn by building real software under code review.</p>
@@ -172,6 +198,14 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 <div class="kick">What we do</div>
 <h2 class="split">Software that works, built with care from idea to launch.</h2>
 <div class="svc" id="svc-home" style="margin-top:40px"></div>
+</div></div>
+
+<div class="band" id="work"><div class="wrap">
+<div class="kick">Our work</div>
+<h2 class="split">Projects built by our team.</h2>
+<p class="mute fade" style="max-width:42em">Real software our founders have designed and built, from business systems to AI tools.</p>
+<div class="pj" id="pj-home"></div>
+<div class="row fade"><a class="btn ghost mag" href="#projects">All projects <i>→</i></a></div>
 </div></div>
 
 <div class="band" id="facts"><div class="wrap">
@@ -214,6 +248,16 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 <h2 class="split">Have a project, or want to learn by building one?</h2>
 <p class="mute fade">Talk to us about your software needs, or follow us for the next internship batch.</p>
 <div class="row fade"><a class="btn mag" href="#contact">Contact us <i>→</i></a><a class="btn ghost mag" href="https://www.linkedin.com/company/104817126/" target="_blank" rel="noopener">Follow on LinkedIn <i>↗</i></a></div>
+</div></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="page" id="p-projects">
+<div class="band"><div class="wrap">
+<div class="kick">Our work</div>
+<h2>Projects</h2>
+<p class="mute" style="max-width:42em">Software designed and built by the SarthiiTECH team. Each card says who built it and links to the live site or code where it is public.</p>
+<div class="pj" id="pj-all"></div>
 </div></div>
 </section>
 
@@ -371,7 +415,7 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 
 <footer class="band"><div class="wrap">
 <div><a class="logo brand" href="#home"><img src="assets/icon.png" alt="" style="height:44px;width:auto"><span>SarthiiTECH <small>Solutions</small></span></a><p>SarthiiTECH Solutions<br>Udyam: UDYAM-BR-35-0029073<br><small style="font-size:13px">Mahodipur Premises, Near Mathura Public School, Mahodipur, Siwan, Bihar 841226</small></p></div>
-<div><strong>Company</strong><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/company/104817126/" target="_blank" rel="noopener">SarthiiTECH on LinkedIn</a></div>
+<div><strong>Company</strong><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/company/104817126/" target="_blank" rel="noopener">SarthiiTECH on LinkedIn</a></div>
 <div><strong>Internships</strong><a href="#programs">Tracks</a><a href="#how">How it works</a><a href="#verify">Verify certificate</a></div>
 <div><strong>Policies</strong><a href="#terms">Terms and Conditions</a><a href="#refund">Refund Policy</a><a href="#privacy">Privacy Notice</a></div>
 </div><div class="big-foot" aria-hidden="true">SarthiiTECH</div></footer>
@@ -421,6 +465,7 @@ const c=certs[id];r.innerHTML=c?`<div class="note"><strong>Valid certificate</st
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(pointer:fine)').matches;
 const MOB=innerWidth<900;
+const PORT=innerHeight>innerWidth*1.05;
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const hasG=typeof gsap!=='undefined';
 if(hasG&&typeof ScrollTrigger!=='undefined')gsap.registerPlugin(ScrollTrigger);
@@ -444,6 +489,34 @@ $('#hzrow').innerHTML=T.map(t=>`<div class="tp"><div class="code gt">${t[0]}</di
 const P=[["Apply","Fill the application with your skills, college and availability."],["Selection","We review every application and send an offer letter to selected candidates."],["Onboarding","You accept the terms, get your Intern ID and your project."],["Build","Weekly milestones, live training sessions and mentor code review."],["Complete","Final demo. Verified work earns a certificate with a unique ID that anyone can check on this site."]];
 $('#proc').insertAdjacentHTML('beforeend',P.map(p=>`<div class="st"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join(''));
 
+/* ---------- projects ---------- */
+const PJ=[
+{n:"AI-driven attendance system",k:"ai",by:"Aditya R Gupta",d:"An attendance system that uses AI to record and manage attendance automatically, instead of manual registers.",t:["Python","AI","Attendance"],l:[],note:"Private code"},
+{n:"FazalERP",k:"erp",by:"SarthiiTECH team",d:"A business management (ERP) web app for a mobile shop.",t:["Web app","ERP"],l:[["Live site","https://fazalmobile.free.je"]]},
+{n:"SangamStays",k:"stay",by:"SarthiiTECH team",d:"A website for a stays and accommodation business.",t:["Website","Hospitality"],l:[["Live site","https://sangamstays.free.je"]]},
+{n:"Smart Daily Planner and TaskBell",k:"app",by:"Aditya R Gupta",d:"Multi-user task planner with email OTP sign-up, a REST API, daily web push reminders and an installable PWA, plus TaskBell, a native Android app with exact-time alarms.",t:["Flask","PostgreSQL","PWA","Kotlin","Jetpack Compose"],l:[["GitHub","https://github.com/Adityaraj8118/smart-daily-planner"]]},
+{n:"AI Trading Chart Transcriber",k:"chart",by:"Aditya R Gupta",d:"Reads trading chart screenshots and PowerPoint slides with the Gemini Vision API and turns 20 indicators per chart into a formatted Excel report.",t:["Python","Gemini API","Excel"],l:[["GitHub","https://github.com/Adityaraj8118/AI-Trading-Chart-Transcriber"]]},
+{n:"Tohfa Restaurant and Bar website",k:"food",by:"Aditya R Gupta",d:"Two-page restaurant website with live open or closed status, a full menu with prices, and orders and bookings through WhatsApp. Client preview; final launch pending.",t:["HTML","CSS","JavaScript"],l:[["Preview","https://adityaraj8118.github.io/tohfa-website/"],["GitHub","https://github.com/Adityaraj8118/tohfa-website"]]},
+{n:"VidZicAI",k:"video",by:"Sonu Kumar",d:"A Streamlit app that generates images and short videos from text or images (text-to-image, text-to-video and image-to-video) using WAN AI models.",t:["Python","Streamlit","Generative AI"],l:[["GitHub","https://github.com/sourya74/VidZicAI"]]},
+{n:"AI-Powered Financial Dashboard",k:"chart",by:"Sonu Kumar",d:"A Streamlit web app that fetches stock market history and uses an LSTM model to predict prices, with actual vs predicted charts and exportable reports.",t:["Python","LSTM","Streamlit"],l:[["GitHub","https://github.com/sourya74/-Financial-Insights-Dashboard"]]},
+{n:"Fruit Sales Dashboard",k:"bars",by:"Sonu Kumar",d:"An interactive Power BI dashboard on fruit sales: top products, revenue by region and seasonal demand, built with SQL and Excel.",t:["Power BI","SQL","Excel"],l:[["GitHub","https://github.com/sourya74/FRUIT_SALES_DASHBOARD"]]},
+{n:"Crypto Wallet",k:"wallet",by:"Sonu Kumar",d:"A Flask web app to create Ethereum wallets, send transactions and view transaction history, using Web3.py.",t:["Python","Flask","Web3.py"],l:[["GitHub","https://github.com/sourya74/CRYPTO_WALLET"]]},
+{n:"Video Generation",k:"video",by:"Sonu Kumar",d:"Turns a text prompt and a music file into a video: Stable Diffusion creates the frames and the audio is added on top.",t:["Python","Stable Diffusion"],l:[["GitHub","https://github.com/sourya74/video_generation"]]}];
+const art={
+ai:'<circle cx="200" cy="105" r="38" fill="none" stroke="url(#pg)" stroke-width="3"/><circle cx="200" cy="98" r="12" fill="none" stroke="#b6e4dd" stroke-width="3"/><path d="M178 128c6-10 14-14 22-14s16 4 22 14" fill="none" stroke="#b6e4dd" stroke-width="3"/><path d="M150 70h-14v-14M250 70h14v-14M150 140h-14v14M250 140h14v14" fill="none" stroke="#7fd1bd" stroke-width="3"/><rect x="290" y="70" width="70" height="10" rx="5" fill="#7fd1bd" opacity=".7"/><rect x="290" y="90" width="50" height="10" rx="5" fill="#79b6dc" opacity=".5"/><rect x="290" y="110" width="60" height="10" rx="5" fill="#79b6dc" opacity=".35"/>',
+erp:'<rect x="60" y="60" width="120" height="90" rx="10" fill="#14324a"/><path d="M75 130l25-25 20 15 40-40" fill="none" stroke="url(#pg)" stroke-width="4"/><rect x="200" y="60" width="140" height="24" rx="6" fill="#14324a"/><rect x="200" y="94" width="140" height="24" rx="6" fill="#14324a"/><rect x="200" y="128" width="140" height="22" rx="6" fill="#14324a"/><rect x="208" y="68" width="60" height="8" rx="4" fill="#7fd1bd"/><rect x="208" y="102" width="90" height="8" rx="4" fill="#79b6dc"/><rect x="208" y="135" width="40" height="8" rx="4" fill="#b6e4dd"/>',
+stay:'<path d="M120 150V95l50-35 50 35v55z" fill="#14324a" stroke="url(#pg)" stroke-width="3"/><rect x="155" y="115" width="30" height="35" rx="4" fill="#7fd1bd" opacity=".8"/><path d="M240 150V110l40-28 40 28v40z" fill="#12304a" stroke="#79b6dc" stroke-width="2"/><rect x="268" y="122" width="24" height="28" rx="3" fill="#79b6dc" opacity=".7"/><circle cx="330" cy="55" r="14" fill="#b6e4dd" opacity=".8"/>',
+app:'<rect x="140" y="40" width="70" height="125" rx="12" fill="#14324a" stroke="url(#pg)" stroke-width="3"/><rect x="152" y="62" width="46" height="8" rx="4" fill="#7fd1bd"/><rect x="152" y="78" width="36" height="8" rx="4" fill="#79b6dc"/><rect x="152" y="94" width="42" height="8" rx="4" fill="#b6e4dd" opacity=".7"/><path d="M262 70a22 22 0 0 1 44 0v22l8 12h-60l8-12z" fill="none" stroke="#7fd1bd" stroke-width="3"/><circle cx="284" cy="114" r="6" fill="#7fd1bd"/>',
+chart:'<g stroke="#79b6dc" stroke-width="2">'+[0,1,2,3,4,5,6,7,8].map(i=>{const x=70+i*30,o=60+((i*37)%50),c=o+((i%2)?30:-22);return `<line x1="${x}" y1="${Math.min(o,c)-12}" x2="${x}" y2="${Math.max(o,c)+12}"/><rect x="${x-8}" y="${Math.min(o,c)}" width="16" height="${Math.abs(c-o)}" fill="${(i%2)?'#7fd1bd':'#14324a'}"/>`}).join('')+'</g><path d="M60 150l60-30 60 10 60-40 60 15 40-30" fill="none" stroke="url(#pg)" stroke-width="3"/>',
+video:'<rect x="90" y="45" width="220" height="120" rx="12" fill="#14324a" stroke="url(#pg)" stroke-width="3"/><path d="M185 80v50l42-25z" fill="#7fd1bd"/><rect x="90" y="172" width="220" height="6" rx="3" fill="#1e3848"/><rect x="90" y="172" width="120" height="6" rx="3" fill="#79b6dc"/>',
+bars:'<g fill="url(#pg)">'+[50,80,65,110,90,125,100].map((h,i)=>`<rect x="${80+i*36}" y="${165-h}" width="22" height="${h}" rx="4" opacity="${.5+i*.07}"/>`).join('')+'</g><path d="M70 166h270" stroke="#2c4b5c" stroke-width="2"/>',
+wallet:'<rect x="110" y="60" width="180" height="110" rx="16" fill="#14324a" stroke="url(#pg)" stroke-width="3"/><rect x="230" y="95" width="70" height="40" rx="10" fill="#0c1c27" stroke="#79b6dc" stroke-width="2"/><circle cx="252" cy="115" r="7" fill="#7fd1bd"/><path d="M200 30l18 30-18 11-18-11zM182 64l18 11 18-11-18 25z" fill="#b6e4dd" opacity=".85"/>',
+food:'<circle cx="160" cy="105" r="50" fill="#14324a" stroke="url(#pg)" stroke-width="3"/><circle cx="160" cy="105" r="30" fill="none" stroke="#79b6dc" stroke-width="2"/><path d="M240 60v90M228 60v30a12 12 0 0 0 24 0V60M290 60c-14 10-14 40 0 50v40" fill="none" stroke="#b6e4dd" stroke-width="3"/>'};
+const thumb=k=>`<svg viewBox="0 0 400 200" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#79b6dc"/><stop offset="1" stop-color="#7fd1bd"/></linearGradient><radialGradient id="pr" cx=".8" cy=".1" r=".9"><stop offset="0" stop-color="#1c4660"/><stop offset="1" stop-color="#0c1c27"/></radialGradient></defs><rect width="400" height="200" fill="url(#pr)"/><circle cx="18" cy="16" r="4" fill="#7fd1bd"/><circle cx="32" cy="16" r="4" fill="#79b6dc"/><circle cx="46" cy="16" r="4" fill="#b6e4dd"/>${art[k]}</svg>`;
+const pcard=p=>`<article class="pc">${thumb(p.k)}<div class="b"><span class="by">By ${p.by}</span><h3>${p.n}</h3><p>${p.d}</p><div class="tg">${p.t.map(x=>`<span>${x}</span>`).join('')}</div><div class="ln">${p.l.map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]} ↗</a>`).join('')}${p.note?`<em>${p.note}</em>`:''}</div></div></article>`;
+$('#pj-home').innerHTML=PJ.slice(0,3).map(pcard).join('');
+const hs=PJ.map(p=>`<a href="#projects">${thumb(p.k)}<span>${p.n}</span><small>By ${p.by}</small></a>`).join('');$('#hsrow').innerHTML=hs+hs;$('#pj-all').innerHTML=PJ.map(pcard).join('');
+
 /* ---------- split text ---------- */
 function split(el){const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;w.append(i);f.append(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR'){if(c.id==='scr'){const w=document.createElement('span');w.className='w';c.replaceWith(w);w.append(c)}else walk(c)}})};walk(el)}
 $$('.split').forEach(split);
@@ -466,7 +539,7 @@ $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundin
 document.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})}
 
 /* ---------- 3D cube ---------- */
-const S3={e:0,x:MOB?0:2.7,y:MOB?-2.7:0,s:MOB?.5:.82,ry:0};
+const S3={e:0,x:PORT?0:2.7,y:PORT?(innerWidth<600?2.35:1.9):0,s:PORT?(innerWidth<600?.42:.6):.82,ry:0};
 let gl=null;
 function initThree(){
 const cv=$('#gl');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
@@ -535,12 +608,12 @@ if(typeof THREE!=='undefined'){try{gl=initThree()}catch(err){console.warn('3D of
 function homeFX(){if(!hasG||RM)return;
 gsap.timeline({scrollTrigger:{trigger:'#p-home',start:'top top',end:'bottom bottom',scrub:1.2,onUpdate:()=>gl&&gl.redraw()}})
 .to(S3,{x:0,y:0,e:1,ry:Math.PI,s:MOB?.8:1.1,duration:1})
-.to(S3,{e:.2,x:MOB?0:-3,ry:Math.PI*1.6,s:MOB?.6:.85,duration:1})
-.to(S3,{e:.35,x:MOB?0:3.6,ry:Math.PI*2.3,s:.8,duration:1.4})
-.to(S3,{e:0,x:0,y:MOB?0:.4,ry:Math.PI*3,s:MOB?.6:.8,duration:1});
+.to(S3,{e:.2,x:PORT?0:-3,ry:Math.PI*1.6,s:MOB?.6:.85,duration:1})
+.to(S3,{e:.35,x:PORT?0:3.6,ry:Math.PI*2.3,s:.8,duration:1.4})
+.to(S3,{e:0,x:0,y:PORT?0:.4,ry:Math.PI*3,s:MOB?.6:.8,duration:1});
 $$('#p-home .split').forEach((el,i)=>{if(el.closest('.hero'))return;gsap.from(el.querySelectorAll('.w>span'),{yPercent:115,rotate:4,duration:1,ease:'power4.out',stagger:.035,scrollTrigger:{trigger:el,start:'top 88%'}})});
 $$('#p-home .fade').forEach(el=>{if(el.closest('.hero'))return;gsap.from(el,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}})});
-['#svc-home>.card','#hzrow>.tp','.why>div','.proc .st','#faq details','.stats>div'].forEach(q=>{gsap.set(q,{y:60,opacity:0});ScrollTrigger.batch(q,{start:'top 90%',onEnter:b=>gsap.to(b,{y:0,opacity:1,duration:1,ease:'power3.out',stagger:.1,overwrite:true})})});
+['#svc-home>.card','#pj-home>.pc','#hzrow>.tp','.why>div','.proc .st','#faq details','.stats>div'].forEach(q=>{gsap.set(q,{y:60,opacity:0});ScrollTrigger.batch(q,{start:'top 90%',onEnter:b=>gsap.to(b,{y:0,opacity:1,duration:1,ease:'power3.out',stagger:.1,overwrite:true})})});
 $$('.stats b').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'',o={v:0};ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:1.8,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v)+s})})});
 gsap.to('#pline',{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#proc',start:'top 70%',end:'bottom 60%',scrub:true}});
 const m1=gsap.to('#mq1',{xPercent:-50,repeat:-1,duration:38,ease:'none'}),m2=gsap.fromTo('#mq2',{xPercent:-50},{xPercent:0,repeat:-1,duration:44,ease:'none'});
@@ -550,13 +623,13 @@ gsap.from('.cta h2 .w>span',{yPercent:115,stagger:.04,duration:1,ease:'power4.ou
 }
 function heroIn(){if(!hasG||RM){$('#intro').remove();return}
 const h=$$('.hero .split .w>span');gsap.set(h,{yPercent:115});gsap.set('.hero .fade,.hero .kick,.hero .meta',{opacity:0,y:30});
-gsap.timeline({delay:.1}).from('#intro div',{opacity:0,y:20,scale:.9,duration:.6,ease:'power3.out'}).to('#intro div',{opacity:0,y:-20,duration:.35,delay:.25}).to('#intro',{yPercent:-100,duration:.8,ease:'power4.inOut'}).add(()=>$('#intro').remove())
+gsap.timeline({delay:.1}).from('#intro div',{opacity:0,y:20,scale:.9,duration:.6,ease:'power3.out'}).to('#intro div',{opacity:0,y:-20,duration:.35,delay:.25}).to('#intro',{yPercent:-100,duration:.8,ease:'power4.inOut'}).add(()=>{const i=$('#intro');if(i)i.remove()})
 .to(h,{yPercent:0,duration:1.1,ease:'power4.out',stagger:.05},'-=.45').to('.hero .kick,.hero .fade,.hero .meta',{opacity:1,y:0,duration:.9,stagger:.1,ease:'power3.out'},'-=.8')
 .from(S3,{s:.01,ry:-Math.PI,duration:1.6,ease:'expo.out'},'<-.6');
 setTimeout(()=>{const i=$('#intro');if(i){i.remove();gsap.set(h,{yPercent:0});gsap.set('.hero .fade,.hero .kick,.hero .meta',{opacity:1,y:0})}},3200)}
 
 /* ---------- pages ---------- */
-const pages=['home','services','programs','how','about','verify','contact','terms','refund','privacy'];let first=true;
+const pages=['home','projects','services','programs','how','about','verify','contact','terms','refund','privacy'];let first=true;
 function apply(p){$$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));document.body.classList.toggle('home',p==='home');hdr.classList.remove('open');
 if(lenis)lenis.scrollTo(0,{immediate:true,force:true});window.scrollTo(0,0);if(hasG){ScrollTrigger.refresh();if(p!=='home'&&!RM)gsap.from(`#p-${p} .band .wrap>*`,{y:40,opacity:0,duration:.9,stagger:.07,ease:'power3.out',delay:.1})}}
 function show(){const h=location.hash.slice(1),p=pages.includes(h)?h:'home';if(first||RM||!hasG){first=false;apply(p);return}
