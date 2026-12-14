@@ -3,6 +3,7 @@
 ## v4, 14 Dec 2026 (live)
 - New Projects page and a projects section on Home: AI-driven attendance system, FazalERP, SangamStays, Smart Daily Planner and TaskBell, AI Trading Chart Transcriber, Tohfa restaurant website, and Sonu Kumar's VidZicAI, AI-Powered Financial Dashboard, Fruit Sales Dashboard, Crypto Wallet and Video Generation.
 - On tall phone screens the empty space above the headline now shows the 3D cube and a moving strip of our projects.
+- New Apply page: applicants pick a track (domain) and duration, fill details and consent; applications go to a Google Sheet through Google Apps Script. "Apply now" button in the menu, hero and Internships page.
 - Terms, Refund and Privacy updated: certificate needs a LinkedIn post within 14 days of the program end, intern owns the project code, 18+ only, data retention periods. Programs page and FAQ show the LinkedIn rule.
 
 ## v3, 12 Dec 2026

@@ -156,6 +156,33 @@ details p{color:var(--mute);margin:0 0 20px;max-width:46em}
 form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 input{font:inherit;font-size:16px;min-height:52px;padding:8px 18px;border-radius:99px;border:1px solid #3a5a6b;background:var(--bg2);color:var(--ink);flex:1 1 240px}
 #vres{margin-top:16px}
+.nav-apply{background:var(--grad);color:#08202b!important;border-radius:99px;margin-left:8px;font-weight:600}
+.nav-apply::after{display:none}
+.af{max-width:860px;margin-top:28px;display:grid;gap:22px}
+.af fieldset{border:1px solid var(--line);border-radius:20px;padding:22px;margin:0;background:var(--glass)}
+.af legend{padding:0 8px;font-weight:600;color:var(--sky)}
+.af-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:10px}
+.af label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
+.af label.wide{grid-column:1/-1}
+.af input,.af select,.af textarea{font:inherit;font-size:16px;color:var(--ink);background:#0b1b26;border:1px solid #2a4a5b;border-radius:12px;padding:12px 14px;min-height:48px}
+.af input:focus,.af select:focus,.af textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
+.af .bad{border-color:#e08a8a}
+.af label.chk{display:grid;grid-template-columns:20px 1fr;align-items:start;gap:12px;font-size:15px;color:var(--ink)}
+.af input:not([type=checkbox]),.af select{height:48px;flex:none}.af textarea{flex:none;height:auto;resize:vertical}
+.af>.btn{justify-self:start}
+.af label.chk input{min-height:auto;width:20px;height:20px;margin-top:2px;accent-color:#7fd1bd;flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.tk-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.tk-pick button{font:inherit;text-align:left;color:var(--ink);background:#0b1b26;border:1.5px solid #2a4a5b;border-radius:16px;padding:16px;cursor:pointer;transition:border-color .3s,transform .3s,background .3s}
+.tk-pick button b{display:block;margin-bottom:4px}.tk-pick button span{font-size:13px;color:var(--mute)}
+.tk-pick button:hover{transform:translateY(-2px);border-color:#4b7a8c}
+.tk-pick button[aria-pressed="true"]{border-color:var(--acc);background:rgba(127,209,189,.12)}
+.tk-pick button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+#ares{margin-top:4px}
+#ares .ok{border:1px solid var(--acc);border-radius:16px;padding:18px;background:rgba(127,209,189,.08)}
+#ares .err{color:#f0a0a0}
+@media(max-width:900px){.nav-apply{margin:8px 0 0}}
+
 .draft{background:#0e2432;color:var(--sky);text-align:center;font-size:13px;padding:5px 16px}
 footer{border-top:1px solid var(--line);background:rgba(8,18,25,.94);color:var(--mute);font-size:15px}
 footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
@@ -176,7 +203,7 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 <a class="brand" href="#home"><img src="assets/icon.png" alt=""><span>SarthiiTECH <small>Solutions</small></span></a>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav">
-<a href="#home">Home</a><a href="#services">Services</a><a href="#programs">Internships</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#verify">Verify certificate</a><a href="#contact">Contact</a>
+<a href="#home">Home</a><a href="#services">Services</a><a href="#programs">Internships</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#verify">Verify certificate</a><a href="#contact">Contact</a><a href="#apply" class="nav-apply">Apply now</a>
 </nav>
 </div></header>
 
@@ -187,7 +214,7 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 <div class="kick">IT services and internships</div>
 <h1 class="split">We build <span class="gt scr" id="scr">websites</span><br>and train the developers of tomorrow.</h1>
 <p class="lead fade">SarthiiTECH is an Indian IT company. We build websites, web and mobile apps, and data and AI solutions, and we run a virtual, project-based internship program where students learn by building real software under code review.</p>
-<div class="row fade"><a class="btn mag" href="#services">Our services <i>→</i></a><a class="btn ghost mag" href="#programs">Internship program <i>→</i></a></div>
+<div class="row fade"><a class="btn mag" href="#services">Our services <i>→</i></a><a class="btn ghost mag" href="#programs">Internship program <i>→</i></a><a class="btn ghost mag" href="#apply">Apply now <i>→</i></a></div>
 </div></div>
 <div class="meta"><span class="scroll-hint"><span></span>Scroll to explore</span><span>Siwan, Bihar, India · Working online across India</span></div>
 </div>
@@ -287,7 +314,8 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 <h3 style="margin-top:36px">Fee</h3>
 <div class="note"><span class="tbd">TBD</span> The program fee is not announced yet. When it is, the exact amount for each duration, what it covers and the refund policy will be shown here, before you apply. Payments will only be accepted into the company's own business account, with a numbered receipt.</div>
 <h3 style="margin-top:36px">Applications</h3>
-<p>Applications are not open yet. Follow <a href="https://www.linkedin.com/company/104817126/" target="_blank" rel="noopener">SarthiiTECH on LinkedIn</a> to know when they open.</p>
+<p>Applications are open. Choose your track and duration and fill a short form. Applying is not a payment and does not commit you to anything.</p>
+<a class="btn mag" href="#apply">Apply now <i>→</i></a>
 </div></div>
 </section>
 
@@ -324,6 +352,46 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 </div>
 <h3>Registration</h3>
 <p>SarthiiTECH Solutions is registered under Udyam (MSME), registration number UDYAM-BR-35-0029073, since 2024. Udyam registration is a business registration; it is not an accreditation or endorsement of our training program.</p>
+</div></div>
+</section>
+
+<!-- APPLY -->
+<section class="page" id="p-apply">
+<div class="band"><div class="wrap">
+<h2>Apply for an internship</h2>
+<p class="prose" style="color:var(--mute)">Pick the track you want, fill your details and submit. We review every application and reply by email to selected candidates. Applying does not commit you to anything: no fee is taken at this stage, and the fee (when announced) is shown before you accept an offer.</p>
+<form id="af" class="af" novalidate>
+<fieldset><legend>1. Choose your track</legend>
+<div class="tk-pick" id="tkpick"></div>
+<input type="hidden" name="track" id="a-track">
+<div class="af-row"><label>Duration<select name="duration" required><option value="">Select</option><option>1 month</option><option>45 days</option><option>2 months</option><option>3 months</option><option>6 months</option></select></label></div>
+</fieldset>
+<fieldset><legend>2. Your details</legend>
+<div class="af-row">
+<label>Full name<input name="name" required autocomplete="name" maxlength="80"></label>
+<label>Email<input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+<label>Phone (WhatsApp)<input name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+ ]{10,15}" maxlength="15"></label>
+<label>City / State<input name="city" maxlength="60"></label>
+</div></fieldset>
+<fieldset><legend>3. Education</legend>
+<div class="af-row">
+<label>Course<select name="course" required><option value="">Select</option><option>BCA</option><option>MCA</option><option>B.Tech</option><option>M.Tech</option><option>B.Sc Computer Science</option><option>Other computer course</option></select></label>
+<label>Year<select name="year" required><option value="">Select</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option><option>Final year</option><option>Graduated</option></select></label>
+<label class="wide">College / University<input name="college" required maxlength="120"></label>
+</div></fieldset>
+<fieldset><legend>4. Skills</legend>
+<div class="af-row">
+<label class="wide">Skills you already know<input name="skills" placeholder="e.g. HTML, CSS, Python basics" maxlength="200"></label>
+<label class="wide">GitHub / portfolio link (optional)<input name="github" type="url" placeholder="https://github.com/yourname" maxlength="200"></label>
+<label class="wide">Why do you want this internship? (optional)<textarea name="why" rows="3" maxlength="600"></textarea></label>
+</div></fieldset>
+<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="chk"><input type="checkbox" name="age" required><span>I am 18 years of age or older.</span></label>
+<label class="chk"><input type="checkbox" name="consent" required><span>I have read the <a href="#privacy">Privacy Notice</a> and agree that SarthiiTECH may use these details to review my application and contact me about it.</span></label>
+<label class="chk"><input type="checkbox" name="terms" required><span>I understand there is no stipend or job promise, and the completion certificate needs a LinkedIn post (see <a href="#terms">Terms</a>).</span></label>
+<button class="btn" type="submit" id="a-btn">Submit application <i>→</i></button>
+<div id="ares" aria-live="polite"></div>
+</form>
 </div></div>
 </section>
 
@@ -453,6 +521,33 @@ const steps=[["Apply","Fill the application with your skills, college and availa
 document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div><strong>${i+1}</strong><h3>${s[0]}</h3><p style="color:var(--mute);margin:0">${s[1]}</p></div>`).join('');
 const certs={}; // issued certificates go here: "ST-27-WD-0001":{name:"",track:"",from:"",to:""}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---- Apply form ---- */
+const APPLY_URL='';/* Google Apps Script web app URL */
+(()=>{const f=document.getElementById('af');if(!f)return;
+const TK=[['WD','Web Development','HTML, CSS, JS, React'],['PF','Python Full Stack','Python, Django/Flask, SQL'],['AI','AI / ML','Python, Pandas, scikit-learn'],['DA','Data Analyst','Excel, SQL, Power BI'],['AD','App Development','Flutter, Dart, Firebase'],['MK','BBA / MBA (Marketing)','Coming soon']];
+const box=document.getElementById('tkpick'),hid=document.getElementById('a-track');
+box.innerHTML=TK.map(t=>`<button type="button" data-t="${t[1]}" aria-pressed="false"${t[0]==='MK'?' disabled':''}><b>${t[1]}</b><span>${t[2]}</span></button>`).join('');
+const pick=v=>{hid.value=v;box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===v))};
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)pick(b.dataset.t)});
+const pre=new URLSearchParams(location.search).get('track');if(pre)pick(pre);
+const res=document.getElementById('ares'),btn=document.getElementById('a-btn');
+f.addEventListener('submit',async e=>{e.preventDefault();res.innerHTML='';
+f.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+if(!hid.value){res.innerHTML='<p class="err">Please choose a track.</p>';box.scrollIntoView({block:'center'});return}
+const bad=[...f.querySelectorAll('input,select,textarea')].filter(x=>x.type!=='hidden'&&!x.classList.contains('hp')&&!x.checkValidity());
+if(bad.length){bad.forEach(x=>x.classList.add('bad'));res.innerHTML='<p class="err">Please fill the highlighted fields and tick all three boxes.</p>';bad[0].focus();return}
+if(f.website.value)return;/* bot */
+if(!APPLY_URL){res.innerHTML='<p class="err">Online applications are being switched on. Please try again in a little while.</p>';return}
+const d=new FormData(f);d.delete('website');d.set('age','yes');d.set('consent','yes');d.set('terms','yes');d.set('page',location.href.split('#')[0]);
+btn.disabled=true;btn.firstChild.textContent='Sending… ';
+try{await fetch(APPLY_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(d)});
+res.innerHTML=`<div class="ok"><b>Application received.</b><br>Thank you, ${d.get('name').replace(/[<>&"]/g,'')}. We have your application for <b>${hid.value}</b> (${d.get('duration')}). We review every application and will email you at ${d.get('email').replace(/[<>&"]/g,'')} if you are selected.</div>`;
+f.querySelectorAll('fieldset,.chk,#a-btn').forEach(x=>x.style.display='none');res.scrollIntoView({block:'center'})}
+catch(err){res.innerHTML='<p class="err">Could not send right now. Please check your internet and try again.</p>'}
+finally{btn.disabled=false;btn.firstChild.textContent='Submit application '}});
+})();
+
 document.getElementById('vf').addEventListener('submit',e=>{e.preventDefault();const id=document.getElementById('cid').value.trim().toUpperCase();const r=document.getElementById('vres');
 if(!/^ST-\d{2}-(WD|PF|AI|DA|AD)-\d{4}$/.test(id)){r.innerHTML='<div class="note">That does not look like a SarthiiTECH certificate ID. Check the format ST-YY-TRACK-NNNN.</div>';return}
 const c=certs[id];r.innerHTML=c?`<div class="note"><strong>Valid certificate</strong><br>${esc(c.name)} · ${esc(c.track)} · ${esc(c.from)} to ${esc(c.to)}</div>`:`<div class="note"><strong>Not found.</strong> No certificate with ID ${esc(id)} has been issued by SarthiiTECH.</div>`});
@@ -631,7 +726,7 @@ gsap.timeline({delay:.1}).from('#intro div',{opacity:0,y:20,scale:.9,duration:.6
 setTimeout(()=>{const i=$('#intro');if(i){i.remove();gsap.set(h,{yPercent:0});gsap.set('.hero .fade,.hero .kick,.hero .meta',{opacity:1,y:0})}},3200)}
 
 /* ---------- pages ---------- */
-const pages=['home','projects','services','programs','how','about','verify','contact','terms','refund','privacy'];let first=true;
+const pages=['home','projects','services','programs','how','about','apply','verify','contact','terms','refund','privacy'];let first=true;
 function apply(p){$$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));document.body.classList.toggle('home',p==='home');hdr.classList.remove('open');
 if(lenis)lenis.scrollTo(0,{immediate:true,force:true});window.scrollTo(0,0);if(hasG){ScrollTrigger.refresh();if(p!=='home'&&!RM)gsap.from(`#p-${p} .band .wrap>*`,{y:40,opacity:0,duration:.9,stagger:.07,ease:'power3.out',delay:.1})}}
 function show(){const h=location.hash.slice(1),p=pages.includes(h)?h:'home';if(first||RM||!hasG){first=false;apply(p);return}
