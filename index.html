@@ -522,7 +522,7 @@ const certs={}; // issued certificates go here: "ST-27-WD-0001":{name:"",track:"
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ---- Apply form ---- */
-const APPLY_URL='';/* Google Apps Script web app URL */
+const APPLY_URL='https://script.google.com/macros/s/AKfycbyW82xTFyrNqf2R8vLNG-a-Aq4gEKmnsnm9kCyvJ-GEcP94G6t6Fa_co54wjTHg3f9f/exec';/* Google Apps Script web app URL */
 (()=>{const f=document.getElementById('af');if(!f)return;
 const TK=[['WD','Web Development','HTML, CSS, JS, React'],['PF','Python Full Stack','Python, Django/Flask, SQL'],['AI','AI / ML','Python, Pandas, scikit-learn'],['DA','Data Analyst','Excel, SQL, Power BI'],['AD','App Development','Flutter, Dart, Firebase'],['MK','BBA / MBA (Marketing)','Coming soon']];
 const box=document.getElementById('tkpick'),hid=document.getElementById('a-track');
