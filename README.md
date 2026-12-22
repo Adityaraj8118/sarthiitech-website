@@ -42,6 +42,8 @@ sarthiitech-website/
 │   ├── icon.png
 │   ├── favicon-32.png
 │   └── vendor/       # three.min.js, gsap.min.js, ScrollTrigger.min.js, lenis.min.js
+├── apps-script/
+│   └── Code.gs       # Google Apps Script that saves Apply form entries to a Google Sheet
 ├── CHANGELOG.md      # What changed in each version
 ├── .nojekyll         # Serve files as-is on GitHub Pages
 └── README.md
@@ -63,7 +65,7 @@ Both settings are in the script near the bottom of `index.html`.
 
 | Setting | What it does | Current state |
 |---|---|---|
-| `APPLY_URL` | Google Apps Script web app URL that receives applications from the Apply form and saves them to a Google Sheet | Empty. Until it is set, the form shows "Online applications are being switched on" and nothing is sent. |
+| `APPLY_URL` | Web app URL of the Google Apps Script in `apps-script/Code.gs`, which receives applications from the Apply form and saves them to a Google Sheet. Setup steps are at the top of that file. | Empty. Until it is set, the form shows "Online applications are being switched on" and nothing is sent. |
 | `certs` | List of issued certificates, keyed by ID in the format `ST-YY-TRACK-NNNN` (for example `ST-27-WD-0001`) with name, track and dates | Empty. Every ID entered on the Verify page currently returns "Not found". |
 
 ## Version history
