@@ -1,6 +1,7 @@
 # Changelog
 
 ## v4, 14 Dec 2026 (live)
+- Program fee added on the Internships page and in the Apply form (22 Dec 2026). Home links to it without the amount. Training sessions, milestone reviews and the 75% attendance rule removed to match what the fee covers. Terms and Refund updated.
 - Terms: Aditya R Gupta named as Grievance Officer (contact sarthiitech@gmail.com).
 - New Projects page and a projects section on Home: AI-driven attendance system, FazalERP, SangamStays, Smart Daily Planner and TaskBell, AI Trading Chart Transcriber, Tohfa restaurant website, and Sonu Kumar's VidZicAI, AI-Powered Financial Dashboard, Fruit Sales Dashboard, Crypto Wallet and Video Generation.
 - On tall phone screens the empty space above the headline now shows the 3D cube and a moving strip of our projects.
