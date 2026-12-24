@@ -1,6 +1,14 @@
 # Changelog
 
-## v4, 14 Dec 2026 (live)
+## v5, 24 Dec 2026 (live)
+- New design built from scratch. v4 is kept in `previous-version/v4-2026-12-24/`.
+- Calm dark theme (ink, soft gold, aqua, lavender) with Instrument Serif, Manrope and JetBrains Mono.
+- WebGL particle field (16,000 particles, 7,000 on phones) that morphs into a different shape for each section: sphere, cube, code brackets, knot, wave terrain, orbit rings and galaxy. Particles move away from the mouse.
+- Intro loader, circular page transition from the click point, text-line reveals, word-by-word highlighted statement, stacked service cards with animated drawings, drawn process line, tilt and light on project cards, magnetic buttons, big footer wordmark.
+- Full-screen menu on phones.
+- Same content, legal text, projects, certificate check and Apply form (same Google Sheet) as v4.
+
+## v4, 14 Dec 2026
 - Terms: Aditya R Gupta named as Grievance Officer (contact sarthiitech@gmail.com).
 - New Projects page and a projects section on Home: AI-driven attendance system, FazalERP, SangamStays, Smart Daily Planner and TaskBell, AI Trading Chart Transcriber, Tohfa restaurant website, and Sonu Kumar's VidZicAI, AI-Powered Financial Dashboard, Fruit Sales Dashboard, Crypto Wallet and Video Generation.
 - On tall phone screens the empty space above the headline now shows the 3D cube and a moving strip of our projects.

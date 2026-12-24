@@ -5,359 +5,479 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SarthiiTECH Solutions</title>
 <meta name="description" content="SarthiiTECH Solutions: websites, web and mobile apps, data and AI solutions, and a virtual project-based internship program with mentor code review.">
+<meta name="theme-color" content="#080b12">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a1720;--bg2:#0e1f2b;--card:#112636;--glass:rgba(17,38,54,.72);--ink:#e4edf0;--mute:#93aab4;--line:#1e3848;--acc:#7fd1bd;--acc2:#79b6dc;--sky:#b6e4dd;--grad:linear-gradient(120deg,#79b6dc,#7fd1bd)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
+:root{color-scheme:dark;--bg:#080b12;--bg2:#0d121c;--bg3:#121826;--ink:#ede9e0;--mute:#9aa3ad;--dim:#5d6672;--line:rgba(237,233,224,.10);--line2:rgba(237,233,224,.18);--gold:#e6d3a3;--aqua:#9ad7cf;--lav:#aeb4f0;--grad:linear-gradient(100deg,#e6d3a3 0%,#9ad7cf 55%,#aeb4f0 100%);--serif:"Instrument Serif",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--ease:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}img,svg{max-width:100%}
-::selection{background:var(--acc);color:var(--bg)}
-.band{padding-block:clamp(56px,9vw,130px);padding-inline:max(5vw,16px);position:relative}
-.wrap{max-width:1240px;margin-inline:auto;position:relative}
-h1{font-weight:300;font-size:clamp(40px,6.4vw,86px);line-height:1.02;letter-spacing:-.025em;margin:0 0 24px}
-h2{font-weight:400;font-size:clamp(32px,4.6vw,60px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px}
-h3{font-size:20px;font-weight:600;margin:0 0 8px}
-p{margin:0 0 14px}
-.mute{color:var(--mute)}
-.kick{display:inline-flex;align-items:center;gap:10px;color:var(--acc);font-weight:500;margin-bottom:18px}
-.kick::before{content:"";width:28px;height:2px;background:var(--grad)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+::selection{background:var(--gold);color:#080b12}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-weight:500;letter-spacing:-.02em;line-height:1.08;margin:0}
+.wrap{width:min(1240px,calc(100% - 48px));margin:0 auto;position:relative}
+.serif{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em}
 .gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}.w>span{display:inline-block}
-header{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
-header.solid{background:rgba(10,23,32,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:none}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:Comfortaa,"Hanken Grotesk",sans-serif;font-weight:700;font-size:21px;color:var(--sky)}
-.brand small{font-size:.78em;opacity:.8}
-.brand img{height:38px;width:auto}
-nav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
-nav a{position:relative;text-decoration:none;padding:10px 12px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;color:#cfdde2}
-nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:1.5px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .35s}
-nav a:hover::after,nav a.on::after{transform:scaleX(1)}
-nav a.on{color:#fff}
-#menu{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:44px;padding:0 14px;font:inherit}
-@media(max-width:900px){#menu{display:block}nav{display:none;width:100%;flex-direction:column}header.open nav{display:flex}header.open{background:rgba(10,23,32,.96)}}
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-.btn{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 26px;border-radius:99px;background:var(--grad);color:#08202b;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer;overflow:hidden;isolation:isolate}
-.btn::before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1;border-radius:inherit}
+.kick{font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.kick::before{content:"";width:28px;height:1px;background:var(--grad)}
+.mute{color:var(--mute)}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--gold);color:#080b12;padding:10px 16px;border-radius:99px}.skip:focus{left:12px}
+
+/* ---------- layers ---------- */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.vign{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(4,6,10,.75) 100%)}
+main,footer{position:relative;z-index:2}
+.page:not(#p-home) .band>.wrap>h2{font-size:clamp(46px,7vw,100px);letter-spacing:-.035em;margin-bottom:24px}
+
+/* ---------- preloader ---------- */
+#pre{position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center}
+#pre .in{width:min(420px,80vw)}
+#pre .row{display:flex;justify-content:space-between;align-items:flex-end;font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+#pre .num{font:400 88px/0.9 var(--serif);font-style:italic;color:var(--ink);letter-spacing:-.02em}
+#pre .bar{height:1px;background:var(--line);margin-top:18px;overflow:hidden}#pre .bar i{display:block;height:100%;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left}
+#pre .logo{display:flex;align-items:center;gap:10px;margin-bottom:34px;font:600 15px/1 var(--sans);letter-spacing:.02em}#pre .logo img{height:28px;width:auto}
+
+/* ---------- page transition veil ---------- */
+#veil{position:fixed;inset:0;z-index:80;background:var(--bg2);visibility:hidden;display:grid;place-items:center;clip-path:circle(0% at 50% 50%)}
+#veil img{width:54px;height:auto;opacity:.9}
+#veil .t{position:absolute;bottom:44px;left:0;right:0;text-align:center;font:500 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+
+/* ---------- header ---------- */
+.draft{position:relative;z-index:71;text-align:center;font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--mute);padding:7px 16px;border-bottom:1px solid var(--line);background:rgba(8,11,18,.7)}
+#hdr{position:sticky;top:0;z-index:70;transition:background .4s,border-color .4s,backdrop-filter .4s;border-bottom:1px solid transparent}
+#hdr::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:rgba(8,11,18,.72);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
+#hdr.solid::before{opacity:1}#hdr.solid{border-color:var(--line)}
+#hdr .wrap{display:flex;align-items:center;gap:20px;height:76px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:600 19px/1 var(--sans);letter-spacing:-.01em;margin-right:auto}
+.brand img{height:34px;width:auto;transition:transform .8s var(--ease)}.brand:hover img{transform:rotate(-90deg)}
+.brand small{font-weight:400;color:var(--mute);font-size:15px}
+#nav{display:flex;align-items:center;gap:4px}
+#nav a{position:relative;text-decoration:none;font-size:14.5px;color:#cfd3d6;padding:10px 12px;border-radius:99px;overflow:hidden}
+#nav a span{display:block;transition:transform .45s var(--ease)}
+#nav a span::after{content:attr(data-t);position:absolute;left:0;right:0;top:100%;text-align:center;color:var(--gold)}
+#nav a:hover span{transform:translateY(-100%)}
+#nav a.on{color:var(--ink)}#nav a.on::before{content:"";position:absolute;left:50%;bottom:4px;width:4px;height:4px;border-radius:50%;background:var(--gold);transform:translateX(-50%)}
+#nav a.cta{background:var(--ink);color:#080b12;font-weight:600;margin-left:10px;padding:10px 18px}
+#nav a.cta span::after{color:#080b12}#nav a.cta:hover{background:var(--gold)}#nav a.cta.on::before{display:none}
+#menu{display:none;margin-left:auto;background:none;border:1px solid var(--line2);color:var(--ink);border-radius:99px;height:44px;padding:0 18px;font:500 14px var(--sans);gap:10px;align-items:center}
+#menu i{display:grid;gap:5px}#menu i::before,#menu i::after{content:"";display:block;width:18px;height:1.5px;background:currentColor;transition:transform .4s var(--ease)}
+#hdr.open #menu i::before{transform:translateY(3.25px) rotate(45deg)}#hdr.open #menu i::after{transform:translateY(-3.25px) rotate(-45deg)}
+
+/* ---------- buttons ---------- */
+.btn{--bc:var(--ink);position:relative;display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;border-radius:99px;text-decoration:none;font:600 15.5px/1 var(--sans);color:#080b12;background:var(--bc);border:0;cursor:pointer;overflow:hidden;isolation:isolate;transition:color .4s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--grad);transform:translateY(102%);transition:transform .55s var(--ease);z-index:-1;border-radius:inherit}
 .btn:hover::before{transform:none}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #3a5a6b}
-.btn.ghost::before{background:var(--acc)}.btn.ghost:hover{color:#08202b}
-.btn i{font-style:normal;transition:transform .3s}.btn:hover i{transform:translateX(4px)}
-.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center}
-#intro div{display:flex;align-items:center;gap:14px;font-family:Comfortaa,sans-serif;font-weight:700;font-size:clamp(26px,4vw,40px);color:var(--sky)}
-#intro img{width:64px;height:64px}
-#wipe{position:fixed;inset:0;z-index:90;background:var(--grad);visibility:hidden;pointer-events:none}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .6s}
-body:not(.home) #gl{opacity:.2}
-main,footer{position:relative;z-index:1}
-.hero{min-height:100svh;display:flex;align-items:center;padding-top:130px;overflow:hidden}
-@media(orientation:portrait){.hero{align-items:flex-end;padding-bottom:110px}.hero .copy{max-width:none}}
-.hstrip{display:none;overflow:hidden;margin:0 0 40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.hs-row{display:flex;gap:16px;width:max-content;animation:hs 40s linear infinite}
-.hs-row a{display:block;width:280px;flex:none;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--glass);text-decoration:none}
-.hs-row a svg{display:block;width:100%;height:auto}
-.hs-row a span{display:block;padding:10px 14px;font-size:15px;font-weight:500}
-.hs-row a small{display:block;padding:0 14px 12px;color:var(--mute);font-size:13px}
-@keyframes hs{to{transform:translateX(-50%)}}
-@media(orientation:portrait) and (min-height:900px){.hstrip{display:block}}
-@media(prefers-reduced-motion:reduce){.hs-row{animation:none}}
-.hero .wrap{width:100%}
-.hero .copy{max-width:720px}
-.lead{font-size:clamp(17px,1.6vw,20px);color:#b7c8cf;max-width:36em}
-.scr{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:.6em;letter-spacing:-.03em;white-space:nowrap}
-.hero .meta{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:14px}
-.scroll-hint{display:inline-flex;align-items:center;gap:10px}
-.scroll-hint span{width:1.5px;height:38px;background:linear-gradient(var(--acc),transparent);display:block;animation:sh 1.8s infinite}
-@keyframes sh{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.aurora{position:absolute;inset:-20%;background:radial-gradient(40% 40% at 70% 30%,rgba(121,182,220,.16),transparent 70%),radial-gradient(35% 35% at 20% 80%,rgba(127,209,189,.12),transparent 70%);animation:au 16s ease-in-out infinite alternate;pointer-events:none}
-@keyframes au{to{transform:translate(4%,-3%) rotate(6deg)}}
-.mq{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;background:rgba(10,23,32,.6);position:relative;z-index:1}
-.mq .r{display:flex;width:max-content}
-.mq .r+.r{margin-top:12px}
-.mq span{font-size:clamp(26px,3.6vw,46px);font-weight:300;padding-inline:26px;white-space:nowrap;color:#c9d8dd}
-.mq span:nth-of-type(3n+1){color:transparent;-webkit-text-stroke:1px #5a8193}
-.mq i{font-style:normal;color:var(--acc);align-self:center;font-size:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
-.card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden;transition:border-color .4s}
-@media(pointer:fine){.card{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
-.card::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(127,209,189,.13),transparent 40%);opacity:0;transition:opacity .4s;pointer-events:none}
-.card:hover{border-color:#3c6273}.card:hover::after{opacity:1}
-.card p{color:var(--mute);margin:0}
-.card .ic{width:44px;height:44px;margin-bottom:18px;display:block}
-.tag{display:inline-block;font-size:13px;background:#183447;color:var(--sky);border-radius:99px;padding:3px 12px;margin:0 6px 8px 0;font-weight:600}
-.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:36px}
-.pc{display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:border-color .4s,transform .4s}
-.pc:hover{border-color:#3c6273;transform:translateY(-4px)}
-.pc svg{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
-.pc .b{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-.pc h3{font-size:22px;font-weight:500;margin:0}
-.pc p{color:var(--mute);margin:0}
-.pc .by{font-size:14px;color:var(--sky)}
-.pc .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.pc .tg span{font-size:13px;border:1px solid #2c4b5c;border-radius:99px;padding:2px 10px;color:#c3d3d8}
-.pc .ln{margin-top:auto;padding-top:12px;display:flex;gap:16px;flex-wrap:wrap}
-.pc .ln a{color:var(--acc);text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.pc .ln a:hover{text-decoration:underline}
-.pc .ln em{font-style:normal;font-size:14px;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.stats div{background:rgba(10,23,32,.92);padding:34px 28px}
-.stats b{display:block;font-size:clamp(48px,6vw,80px);font-weight:300;line-height:1;margin-bottom:8px}
-.stats span{color:var(--mute)}
-.hz{overflow:hidden}
-.hz-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;max-width:1240px;margin:40px auto 0}
-.tp{min-height:400px;display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:34px;position:relative;overflow:hidden}
-.tp .code{font-family:"JetBrains Mono",monospace;font-size:64px;font-weight:600;line-height:1;margin-bottom:auto}
-.tp ul{margin:14px 0 18px;padding-left:18px;color:var(--mute)}
-.tp em{font-style:normal;font-size:14px;color:var(--sky)}
-.tp::before{content:"";position:absolute;width:260px;height:260px;right:-80px;top:-80px;border-radius:50%;background:radial-gradient(circle,rgba(121,182,220,.22),transparent 70%)}
-@media(max-width:900px){.tp{min-height:0}.tp .code{margin-bottom:24px}}
-.proc{position:relative;display:grid;gap:34px;padding-left:46px;margin-top:40px}
-.proc svg{position:absolute;left:12px;top:0;height:100%;width:4px;overflow:visible}
-.proc .st{position:relative}
-.proc .st::before{content:"";position:absolute;left:-41px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
-.proc h3{font-size:24px;font-weight:500}
-.proc p{color:var(--mute);max-width:40em;margin:0}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 32px;margin-top:30px}
-.why div{border-top:1px solid var(--line);padding-top:20px}
-.why p{color:var(--mute);margin:0}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-size:19px;font-weight:500;padding:20px 40px 20px 0;list-style:none;position:relative;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:14px;font-size:28px;font-weight:300;color:var(--acc);transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mute);margin:0 0 20px;max-width:46em}
-.cta{text-align:center;overflow:hidden}
-.cta h2{font-size:clamp(40px,7vw,100px);font-weight:300;max-width:14ch;margin-inline:auto}
-.cta .row{justify-content:center}
+.btn i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#080b12;color:var(--ink);font-size:13px;transition:transform .45s var(--ease)}
+.btn:hover i{transform:rotate(-45deg)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost i{background:var(--ink);color:#080b12}.btn.ghost:hover{color:#080b12}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn[disabled]{opacity:.6;cursor:wait}
+
+/* ---------- pages ---------- */
 .page{display:none}.page.on{display:block}
-.page:not(#p-home)>.band:first-child{padding-top:160px}
-.prose{max-width:800px}
-.note{border:1px solid #2f5566;background:rgba(17,38,54,.85);padding:16px 20px;border-radius:14px;margin:22px 0;color:#cbd9de}
-.tbd{background:#e9d48b;color:#1a1a1a;padding:0 6px;border-radius:4px;font-size:14px;font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));border-top:2px solid var(--acc)}
-.steps div{padding:20px 18px 0 0}
-.steps strong{display:block;font-size:46px;font-weight:300;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.dur{display:flex;flex-wrap:wrap;gap:10px}
-.dur span{border:1px solid #3a5a6b;border-radius:99px;padding:10px 18px;font-weight:500}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
-.tk .card ul{margin:10px 0 0;padding-left:18px;color:var(--mute);font-size:15px}.tk .card b{display:block;margin-top:12px;font-size:14px;color:var(--sky)}
-.plan{display:grid;gap:8px;margin-top:12px}
-.plan div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
-.plan i{font-style:normal;font-weight:600;color:var(--mute);font-size:15px}
-.plan span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
-.legal h3{margin-top:30px}.legal ol{padding-left:22px}.legal li{margin-bottom:6px}
-.alt{background:rgba(14,31,43,.55)}
-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-input{font:inherit;font-size:16px;min-height:52px;padding:8px 18px;border-radius:99px;border:1px solid #3a5a6b;background:var(--bg2);color:var(--ink);flex:1 1 240px}
-#vres{margin-top:16px}
-.nav-apply{background:var(--grad);color:#08202b!important;border-radius:99px;margin-left:8px;font-weight:600}
-.nav-apply::after{display:none}
-.af{max-width:860px;margin-top:28px;display:grid;gap:22px}
-.af fieldset{border:1px solid var(--line);border-radius:20px;padding:22px;margin:0;background:var(--glass)}
-.af legend{padding:0 8px;font-weight:600;color:var(--sky)}
-.af-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:10px}
-.af label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute)}
+.band{padding:130px 0;position:relative}
+.ph{padding:120px 0 60px}
+.ph h1{font-size:clamp(54px,9vw,132px);line-height:.95;letter-spacing:-.035em}
+.ph h1 em{font-family:var(--serif);font-weight:400}
+.ph p{max-width:40em;color:var(--mute);font-size:19px;margin:28px 0 0}
+.line-mask{display:block;overflow:hidden;padding-bottom:.06em}.line-mask>span{display:block}
+
+/* ---------- hero ---------- */
+.hero{min-height:calc(100svh - 108px);display:flex;flex-direction:column;justify-content:flex-end;padding:40px 0 34px}
+.hero h1{font-size:clamp(52px,8.4vw,128px);line-height:.94;letter-spacing:-.04em;max-width:11.5em}
+.hero h1 .serif{font-size:1.06em;letter-spacing:-.02em}
+.rot{display:inline-grid;vertical-align:bottom}.rot>span{grid-area:1/1;white-space:nowrap}
+.hero .sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.hero .lead{max-width:34em;color:#c4c9cd;font-size:18px;margin:0}
+.hero .meta{display:flex;justify-content:space-between;margin-top:46px;font:500 11.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.scroll-cue{display:flex;align-items:center;gap:12px}.scroll-cue b{width:1px;height:38px;background:var(--line2);position:relative;overflow:hidden}.scroll-cue b::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gold);animation:cue 2s var(--ease) infinite}
+@keyframes cue{to{top:110%}}
+
+/* ---------- marquee ---------- */
+.mq{border-block:1px solid var(--line);padding:30px 0;overflow:hidden;background:rgba(8,11,18,.5);backdrop-filter:blur(4px)}
+.mq .r{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq .r.b{animation-direction:reverse;animation-duration:46s;margin-top:12px}
+.mq span{font:400 clamp(34px,5vw,66px)/1.1 var(--serif);font-style:italic;padding:0 26px;white-space:nowrap;color:#d9d5cc}
+.mq .r.b span{font:500 clamp(15px,1.6vw,19px)/2.6 var(--mono);font-style:normal;color:var(--mute);letter-spacing:.06em}
+.mq i{font-style:normal;color:var(--gold);align-self:center;font-size:18px}
+.mq-in{transform-origin:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- statement ---------- */
+.statement p{font-size:clamp(30px,4.2vw,60px);line-height:1.16;letter-spacing:-.025em;margin:0;max-width:20em;font-weight:400}
+.statement .w{opacity:.14;transition:none}
+.statement em{font-family:var(--serif)}
+
+/* ---------- services stack ---------- */
+.sv-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:70px}
+.sv-head h2,.h2{font-size:clamp(40px,5.6vw,82px);letter-spacing:-.035em;line-height:1}
+.sv-head h2 em,.h2 em{font-family:var(--serif);font-weight:400}
+.sv-head p{color:var(--mute);margin:0;max-width:30em;justify-self:end}
+.stack{display:grid;gap:0}
+.sc{position:sticky;top:calc(120px + var(--i) * 16px);min-height:340px;margin-bottom:40px;border:1px solid var(--line2);border-radius:28px;background:linear-gradient(160deg,#161d2b,#0b0f18);padding:44px;display:grid;grid-template-columns:90px 1fr 1.1fr;gap:34px;align-items:start;overflow:hidden;transform-origin:center top;box-shadow:0 -20px 60px rgba(0,0,0,.35)}
+.sc .n{font:400 64px/1 var(--serif);font-style:italic;color:var(--gold)}
+.sc h3{font-size:clamp(28px,3vw,42px);letter-spacing:-.03em}
+.sc p{color:var(--mute);margin:16px 0 0;max-width:28em}
+.sc .viz{height:250px;border-radius:18px;border:1px solid var(--line);background:radial-gradient(120% 120% at 80% 0%,#1b2335,#0b0f18);position:relative;overflow:hidden}
+.sc .viz svg{position:absolute;inset:0;width:100%;height:100%}
+.sc::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%),rgba(230,211,163,.08),transparent 60%)}
+
+/* ---------- facts ---------- */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts>div{padding:40px 28px;border-left:1px solid var(--line)}.facts>div:first-child{border-left:0}
+.facts b{display:block;font:400 clamp(56px,6vw,92px)/1 var(--serif);font-style:italic;letter-spacing:-.02em}
+.facts span{color:var(--mute);font-size:15px}
+
+/* ---------- projects ---------- */
+.pj{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin-top:56px}
+.pc{position:relative;display:flex;flex-direction:column;background:rgba(13,18,28,.82);border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:border-color .5s,transform .6s var(--ease);transform-style:preserve-3d;backdrop-filter:blur(8px)}
+.pc:hover{border-color:var(--line2)}
+.pc>svg{width:100%;height:auto;aspect-ratio:2/1;transition:transform 1s var(--ease)}
+.pc:hover>svg{transform:scale(1.05)}
+.pc .b{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.pc .by{font:500 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.pc h3{font-size:24px;margin:12px 0 10px;letter-spacing:-.02em}
+.pc p{color:var(--mute);font-size:15px;margin:0 0 18px;flex:1}
+.pc .tg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.pc .tg span{font:500 12px/1 var(--mono);padding:7px 10px;border:1px solid var(--line);border-radius:99px;color:#c4c9cd}
+.pc .ln{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.pc .ln a{font-weight:600;font-size:14.5px;text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:2px;transition:border-color .3s,color .3s}.pc .ln a:hover{color:var(--gold);border-color:var(--gold)}
+.pc .ln em{font-size:13px;color:var(--dim)}
+.pc::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(154,215,207,.10),transparent 55%);opacity:0;transition:opacity .4s}.pc:hover::before{opacity:1}
+
+/* ---------- tracks list ---------- */
+.tl{margin-top:60px;border-top:1px solid var(--line)}
+.tr{position:relative;display:grid;grid-template-columns:80px 1.2fr 1.4fr 48px;gap:28px;align-items:center;padding:34px 8px;border-bottom:1px solid var(--line);text-decoration:none;overflow:hidden;isolation:isolate}
+.tr::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(230,211,163,.10),rgba(154,215,207,.06) 60%,transparent);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
+.tr:hover::before{transform:scaleY(1)}
+.tr .c{font:500 13px/1 var(--mono);letter-spacing:.14em;color:var(--gold)}
+.tr h3{font-size:clamp(28px,3.4vw,48px);letter-spacing:-.03em;transition:transform .6s var(--ease)}
+.tr:hover h3{transform:translateX(14px)}
+.tr p{margin:0;color:var(--mute);font-size:15px}
+.tr .ar{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:background .4s,color .4s,transform .6s var(--ease)}
+.tr:hover .ar{background:var(--ink);color:#080b12;transform:rotate(-45deg)}
+.tr.soon{opacity:.55}
+
+/* ---------- process ---------- */
+.proc{position:relative;margin-top:70px;padding-left:90px}
+.proc svg.path{position:absolute;left:24px;top:0;width:40px;height:100%;overflow:visible}
+.proc .st{position:relative;padding:0 0 70px}
+.proc .st:last-child{padding-bottom:0}
+.proc .st .d{position:absolute;left:-74px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);transition:background .5s,box-shadow .5s,border-color .5s}
+.proc .st.lit .d{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px rgba(230,211,163,.12),0 0 30px rgba(230,211,163,.5)}
+.proc .st i{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--mute);font-style:normal}
+.proc .st h3{font-size:clamp(28px,3vw,40px);margin:10px 0 8px}
+.proc .st p{color:var(--mute);margin:0;max-width:34em}
+
+/* ---------- why ---------- */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:28px;overflow:hidden;margin-top:60px}
+.why>div{background:rgba(10,14,22,.92);padding:40px 34px;min-height:230px;position:relative;transition:background .5s}
+.why>div:hover{background:rgba(20,26,39,.95)}
+.why h3{font-size:24px;margin:26px 0 10px}.why p{color:var(--mute);margin:0;font-size:15.5px}
+.why svg{width:40px;height:40px}
+
+/* ---------- note / faq ---------- */
+.note{border:1px solid var(--line2);border-radius:20px;padding:22px 26px;background:rgba(13,18,28,.8);color:#c9cdd0;font-size:15.5px}
+.note strong{color:var(--ink)}
+.tbd{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.1em;padding:6px 9px;border-radius:99px;background:var(--gold);color:#080b12;margin-right:6px;vertical-align:2px}
+.faq{margin-top:50px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:28px 4px;font-size:clamp(19px,2vw,24px);letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 30px/1 var(--sans);color:var(--gold);transition:transform .5s var(--ease);flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 28px;color:var(--mute);max-width:46em}
+
+/* ---------- CTA ---------- */
+.cta{text-align:center;padding:170px 0}
+.cta .big{font-size:clamp(70px,15vw,230px);line-height:.88;letter-spacing:-.05em;font-weight:500}
+.cta .big em{font-family:var(--serif);font-weight:400}
+.cta p{color:var(--mute);margin:30px auto 40px;max-width:32em}
+.cta .row{justify-content:center}
+
+/* ---------- inner page blocks ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.card{position:relative;background:rgba(13,18,28,.82);border:1px solid var(--line);border-radius:22px;padding:30px;overflow:hidden;backdrop-filter:blur(8px)}
+.card h3{font-size:22px;margin:0 0 10px;letter-spacing:-.015em}.card p{color:var(--mute);margin:0;font-size:15.5px}
+.card ul{margin:14px 0;padding-left:18px;color:#c4c9cd;font-size:15px}.card b{font-weight:500;font-size:14px;color:var(--gold)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(230,211,163,.07),transparent 60%)}
+.tag{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.12em;padding:7px 10px;border-radius:99px;border:1px solid var(--gold);color:var(--gold);margin-bottom:16px}
+.tag.soon{border-color:var(--lav);color:var(--lav)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:18px;margin-top:24px}
+.steps>div{border-top:1px solid var(--line2);padding-top:20px}
+.steps strong{font:400 46px/1 var(--serif);font-style:italic;color:var(--gold)}.steps h3{font-size:20px;margin:10px 0 6px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:18px}
+.plan>div{border:1px solid var(--line);border-radius:18px;padding:20px;background:rgba(13,18,28,.7)}.plan i{display:block;font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--gold);font-style:normal;margin-bottom:10px;text-transform:uppercase}.plan span{color:#c4c9cd;font-size:15px}
+.dur{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.dur span{padding:12px 20px;border:1px solid var(--line2);border-radius:99px;font-size:15px}
+.sec-t{font-size:clamp(26px,2.6vw,34px);margin:70px 0 6px;letter-spacing:-.02em}
+.sec-t:first-child{margin-top:0}
+.prose{max-width:780px}
+.prose p{color:#c9cdd0}
+.prose h3{font-size:24px;margin:40px 0 10px}
+.prose a{color:var(--gold)}
+.legal h2{font-size:clamp(40px,5vw,64px);margin-bottom:20px}
+.legal h3{font-size:21px;margin:34px 0 8px}
+.legal p,.legal li{color:#c4c9cd;font-size:16px}
+.legal ol{padding-left:22px}
+.panel{background:rgba(10,14,22,.86);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,4vw,56px);backdrop-filter:blur(10px)}
+
+/* verify */
+#vf{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+#vf label{font-size:14px;color:var(--mute)}
+#vf input,.af input,.af select,.af textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(8,11,18,.85);border:1px solid var(--line2);border-radius:14px;padding:13px 16px;min-height:52px;transition:border-color .3s,box-shadow .3s}
+#vf input{flex:1;min-width:220px;font-family:var(--mono)}
+#vf input:focus,.af input:focus,.af select:focus,.af textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(230,211,163,.12)}
+#vres{margin-top:18px}
+
+/* apply form */
+.af{max-width:900px;margin-top:40px;display:grid;gap:22px}
+.af fieldset{border:1px solid var(--line);border-radius:24px;padding:26px;margin:0;background:rgba(10,14,22,.86);backdrop-filter:blur(10px)}
+.af legend{padding:0 10px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.af-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:12px}
+.af label{display:flex;flex-direction:column;gap:7px;font-size:14px;color:var(--mute)}
 .af label.wide{grid-column:1/-1}
-.af input,.af select,.af textarea{font:inherit;font-size:16px;color:var(--ink);background:#0b1b26;border:1px solid #2a4a5b;border-radius:12px;padding:12px 14px;min-height:48px}
-.af input:focus,.af select:focus,.af textarea:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
-.af .bad{border-color:#e08a8a}
+.af input:not([type=checkbox]),.af select{height:52px;flex:none}.af textarea{flex:none;height:auto;resize:vertical}
+.af .bad{border-color:#e29a8f}
 .af label.chk{display:grid;grid-template-columns:20px 1fr;align-items:start;gap:12px;font-size:15px;color:var(--ink)}
-.af input:not([type=checkbox]),.af select{height:48px;flex:none}.af textarea{flex:none;height:auto;resize:vertical}
+.af label.chk input{min-height:auto;width:20px;height:20px;margin-top:3px;accent-color:#e6d3a3;flex:none}
+.af label.chk a{color:var(--gold)}
 .af>.btn{justify-self:start}
-.af label.chk input{min-height:auto;width:20px;height:20px;margin-top:2px;accent-color:#7fd1bd;flex:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .tk-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
-.tk-pick button{font:inherit;text-align:left;color:var(--ink);background:#0b1b26;border:1.5px solid #2a4a5b;border-radius:16px;padding:16px;cursor:pointer;transition:border-color .3s,transform .3s,background .3s}
-.tk-pick button b{display:block;margin-bottom:4px}.tk-pick button span{font-size:13px;color:var(--mute)}
-.tk-pick button:hover{transform:translateY(-2px);border-color:#4b7a8c}
-.tk-pick button[aria-pressed="true"]{border-color:var(--acc);background:rgba(127,209,189,.12)}
-.tk-pick button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-#ares{margin-top:4px}
-#ares .ok{border:1px solid var(--acc);border-radius:16px;padding:18px;background:rgba(127,209,189,.08)}
-#ares .err{color:#f0a0a0}
-@media(max-width:900px){.nav-apply{margin:8px 0 0}}
+.tk-pick button{font:inherit;text-align:left;color:var(--ink);background:rgba(8,11,18,.85);border:1px solid var(--line2);border-radius:18px;padding:18px;cursor:pointer;transition:border-color .3s,transform .4s var(--ease),background .3s}
+.tk-pick button b{display:block;margin-bottom:4px;font-weight:600}.tk-pick button span{font-size:13px;color:var(--mute)}
+.tk-pick button:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tk-pick button[aria-pressed="true"]{border-color:var(--gold);background:rgba(230,211,163,.10);box-shadow:0 0 0 4px rgba(230,211,163,.08)}
+.tk-pick button:disabled{opacity:.45;cursor:not-allowed;transform:none;border-color:var(--line)}
+#ares .ok{border:1px solid var(--aqua);border-radius:20px;padding:22px;background:rgba(154,215,207,.08)}
+#ares .err{color:#eaa79c}
 
-.draft{background:#0e2432;color:var(--sky);text-align:center;font-size:13px;padding:5px 16px}
-footer{border-top:1px solid var(--line);background:rgba(8,18,25,.94);color:var(--mute);font-size:15px}
-footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
-footer a{display:block;padding:5px 0;color:#d5e2e6;text-decoration:none}footer a:hover{color:var(--acc)}
-footer strong{color:var(--ink)}
-footer .brand{display:inline-flex;margin-bottom:10px}
-.big-foot{font-family:Comfortaa,sans-serif;font-weight:700;font-size:clamp(44px,12.5vw,180px);line-height:1.1;color:transparent;-webkit-text-stroke:1px #2a5064;text-align:center;margin:50px 0 0;white-space:nowrap;overflow:hidden}
-@media(max-width:480px){.brand small{display:none}body.home #gl{opacity:.6}}
-@media(orientation:portrait){.hero .copy{max-width:none}}
-@media(prefers-reduced-motion:reduce){.aurora,.scroll-hint span{animation:none}#intro{display:none}}
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:90px 0 30px;background:linear-gradient(180deg,rgba(8,11,18,.6),#06080d 60%);overflow:hidden}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.fgrid strong{display:block;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.fgrid a.brand{display:flex}
+.fgrid a{display:block;text-decoration:none;color:#cfd3d6;padding:5px 0;font-size:15px;transition:color .3s,transform .4s var(--ease)}.fgrid a:hover{color:var(--gold);transform:translateX(4px)}
+.fgrid p{margin:18px 0 0;color:var(--mute);font-size:14px}
+.fgrid small{font-size:13px;color:var(--dim);line-height:1.5;display:block;margin-top:8px}
+.bigword{font:500 clamp(60px,15vw,240px)/.8 var(--sans);letter-spacing:-.06em;margin-top:80px;white-space:nowrap;background:linear-gradient(180deg,rgba(237,233,224,.16),rgba(237,233,224,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;text-align:center}
+.fbot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px;padding-top:22px;border-top:1px solid var(--line);font:500 12px/1.4 var(--mono);color:var(--dim);letter-spacing:.04em}
+
+/* ---------- reveal helpers ---------- */
+.rv{opacity:0;transform:translateY(40px)}
+.no-js .rv,.rm .rv{opacity:1;transform:none}
+.w{display:inline-block}
+
+/* ---------- responsive ---------- */
+@media(max-width:1020px){
+ #nav{position:fixed;inset:0;top:0;z-index:69;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:110px 28px 40px;background:rgba(8,11,18,.97);backdrop-filter:blur(20px);visibility:hidden;opacity:0;transition:opacity .45s,visibility .45s}
+ #hdr.open #nav{visibility:visible;opacity:1}
+ #nav a{font-size:clamp(30px,8vw,46px);padding:6px 0;letter-spacing:-.02em;transform:translateY(30px);opacity:0;transition:transform .6s var(--ease),opacity .6s}
+ #hdr.open #nav a{transform:none;opacity:1}
+ #hdr.open #nav a:nth-child(2){transition-delay:.04s}#hdr.open #nav a:nth-child(3){transition-delay:.08s}#hdr.open #nav a:nth-child(4){transition-delay:.12s}#hdr.open #nav a:nth-child(5){transition-delay:.16s}#hdr.open #nav a:nth-child(6){transition-delay:.2s}#hdr.open #nav a:nth-child(7){transition-delay:.24s}#hdr.open #nav a:nth-child(8){transition-delay:.28s}
+ #nav a span::after{display:none}#nav a:hover span{transform:none}
+ #nav a.on::before{left:-14px;top:50%;bottom:auto}
+ #nav a.cta{margin:18px 0 0;font-size:18px;padding:14px 24px;background:var(--ink)}
+ #menu{display:inline-flex;position:relative;z-index:71}
+ .brand{position:relative;z-index:71}
+ .sc{grid-template-columns:1fr;padding:30px;gap:18px;min-height:0}
+ .sc .viz{height:180px}
+ .sv-head{grid-template-columns:1fr}.sv-head p{justify-self:start}
+ .facts{grid-template-columns:1fr 1fr}.facts>div:nth-child(3){border-left:0}.facts>div:nth-child(n+3){border-top:1px solid var(--line)}
+ .why{grid-template-columns:1fr 1fr}
+ .tr{grid-template-columns:60px 1fr 44px}.tr p{grid-column:2/3;margin-top:-14px}.tr .ar{grid-row:1;grid-column:3}
+ .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+ body{font-size:16px}
+ .wrap{width:calc(100% - 36px)}
+ .band{padding:90px 0}.ph{padding:80px 0 40px}
+ .hero{padding-top:30vh}
+ .hero .sub{grid-template-columns:1fr;gap:26px}
+ .hero .meta span:last-child{display:none}
+ .why{grid-template-columns:1fr}
+ .sc{top:calc(96px + var(--i) * 10px)}
+ .proc{padding-left:56px}.proc svg.path{left:6px}.proc .st .d{left:-56px}
+ .fgrid{grid-template-columns:1fr}
+ .tr{gap:16px;padding:26px 4px}
+ .draft{font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){.grain,.mq .r,.scroll-cue b::after{animation:none}}
 </style>
 </head>
-<body class="home">
-<div id="intro" aria-hidden="true"><div><img src="assets/icon.png" alt=""><span>SarthiiTECH</span></div></div>
-<div id="wipe" aria-hidden="true"></div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="pre" aria-hidden="true"><div class="in"><div class="logo"><img src="assets/icon.png" alt="">SarthiiTECH</div><div class="row"><span>Loading experience</span><span class="num" id="pnum">0</span></div><div class="bar"><i id="pbar"></i></div></div></div>
+<div id="veil" aria-hidden="true"><img src="assets/icon.png" alt=""><div class="t" id="veilt"></div></div>
 <canvas id="gl" aria-hidden="true"></canvas>
-<header id="hdr"><div class="draft">This website is under development. Some details are still being finalised.</div><div class="wrap">
-<a class="brand" href="#home"><img src="assets/icon.png" alt=""><span>SarthiiTECH <small>Solutions</small></span></a>
-<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav">
-<a href="#home">Home</a><a href="#services">Services</a><a href="#programs">Internships</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#verify">Verify certificate</a><a href="#contact">Contact</a><a href="#apply" class="nav-apply">Apply now</a>
+<div class="vign" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="draft">This website is under development. Some details are still being finalised.</div>
+<header id="hdr"><div class="wrap">
+<a class="brand" href="#home" aria-label="SarthiiTECH Solutions, home"><img src="assets/icon.png" alt=""><span>SarthiiTECH <small>Solutions</small></span></a>
+<button id="menu" aria-expanded="false" aria-controls="nav"><span>Menu</span><i></i></button>
+<nav id="nav" aria-label="Main">
+<a href="#home">Home</a><a href="#services">Services</a><a href="#programs">Internships</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#verify">Verify certificate</a><a href="#contact">Contact</a><a href="#apply" class="cta">Apply now</a>
 </nav>
 </div></header>
 
-<main>
+<main id="main">
+<!-- ================= HOME ================= -->
 <section class="page on" id="p-home">
-<div class="band hero"><div class="aurora"></div><div class="wrap"><div class="copy">
-<div class="hstrip" aria-label="Some of our projects"><div class="hs-row" id="hsrow"></div></div>
-<div class="kick">IT services and internships</div>
-<h1 class="split">We build <span class="gt scr" id="scr">websites</span><br>and train the developers of tomorrow.</h1>
-<p class="lead fade">SarthiiTECH is an Indian IT company. We build websites, web and mobile apps, and data and AI solutions, and we run a virtual, project-based internship program where students learn by building real software under code review.</p>
-<div class="row fade"><a class="btn mag" href="#services">Our services <i>→</i></a><a class="btn ghost mag" href="#programs">Internship program <i>→</i></a><a class="btn ghost mag" href="#apply">Apply now <i>→</i></a></div>
-</div></div>
-<div class="meta"><span class="scroll-hint"><span></span>Scroll to explore</span><span>Siwan, Bihar, India · Working online across India</span></div>
+
+<div class="hero wrap" data-shape="0">
+<h1 class="hl"><span class="line-mask"><span>We build</span></span><span class="line-mask"><span><span class="rot serif gt" id="rot"><span>websites,</span><span>web apps,</span><span>mobile apps,</span><span>AI tools,</span><span>dashboards,</span></span></span></span><span class="line-mask"><span>and the developers</span></span><span class="line-mask"><span>of tomorrow.</span></span></h1>
+<div class="sub">
+<p class="lead rv">SarthiiTECH is an Indian IT company. We build websites, web and mobile apps, and data and AI solutions, and we run a virtual, project-based internship program where students learn by building real software under code review.</p>
+<div class="row rv"><a class="btn mag" href="#services">Our services <i>→</i></a><a class="btn ghost mag" href="#apply">Apply for internship <i>→</i></a></div>
+</div>
+<div class="meta"><span class="scroll-cue"><b></b>Scroll to explore</span><span>Siwan, Bihar, India · Working online across India</span></div>
 </div>
 
-<div class="mq" aria-label="Technologies we work with"><div class="r" id="mq1"></div><div class="r" id="mq2" aria-hidden="true"></div></div>
+<div class="mq" aria-label="Technologies we work with"><div class="mq-in"><div class="r" id="mq1"></div><div class="r b" id="mq2" aria-hidden="true"></div></div></div>
 
-<div class="band" id="what"><div class="wrap">
-<div class="kick">What we do</div>
-<h2 class="split">Software that works, built with care from idea to launch.</h2>
-<div class="svc" id="svc-home" style="margin-top:40px"></div>
+<div class="band statement" data-shape="1"><div class="wrap">
+<div class="kick">Who we are</div>
+<p class="wfill">An IT company that also <em>teaches</em>. We take on real software work for clients, and the same people mentor students who learn by shipping a real project, with every line of code reviewed.</p>
 </div></div>
 
-<div class="band" id="work"><div class="wrap">
-<div class="kick">Our work</div>
-<h2 class="split">Projects built by our team.</h2>
-<p class="mute fade" style="max-width:42em">Real software our founders have designed and built, from business systems to AI tools.</p>
-<div class="pj" id="pj-home"></div>
-<div class="row fade"><a class="btn ghost mag" href="#projects">All projects <i>→</i></a></div>
+<div class="band" data-shape="2"><div class="wrap">
+<div class="sv-head"><div><div class="kick">What we do</div><h2 class="split">Software that works, <em>built with care.</em></h2></div><p class="rv">From the first conversation to launch day: a written scope, regular demos, tested handover with code and documentation.</p></div>
+<div class="stack" id="stack"></div>
 </div></div>
 
-<div class="band" id="facts"><div class="wrap">
-<div class="stats">
+<div class="band" data-shape="2"><div class="wrap">
+<div class="facts rv" id="facts">
 <div><b data-n="5">5</b><span>internship tracks</span></div>
-<div><b data-n="5">5</b><span>duration options, from 1 to 6 months</span></div>
+<div><b data-n="5">5</b><span>duration options, 1 to 6 months</span></div>
 <div><b data-n="6">6</b><span>IT services for clients</span></div>
 <div><b data-n="100" data-s="%">100%</b><span>online, join from anywhere</span></div>
 </div>
 </div></div>
 
-<div class="band hz" id="tracksec"><div class="wrap">
-<div class="kick">Internship tracks</div>
-<h2 class="split">Pick a track. Build a real project.</h2>
-<p class="mute fade" style="max-width:40em">Open now for BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer course students. BBA and MBA internships are coming soon.</p>
-</div>
-<div class="hz-row" id="hzrow"></div>
-</div>
-
-<div class="band"><div class="wrap">
-<div class="kick">How the internship works</div>
-<h2 class="split">From application to a certificate anyone can verify.</h2>
-<div class="proc" id="proc"><svg viewBox="0 0 4 100" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="0" x2="2" y2="100" stroke="#1e3848" stroke-width="2" vector-effect="non-scaling-stroke"/><line id="pline" x1="2" y1="0" x2="2" y2="100" stroke="#7fd1bd" stroke-width="2" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
-<div class="note fade"><strong>Clear and honest:</strong> this is a training program. There is no stipend, and we do not promise a job, placement or academic credit. The fee is not announced yet; it will be shown here, with the refund policy, before you apply.</div>
+<div class="band" data-shape="3"><div class="wrap">
+<div class="sv-head"><div><div class="kick">Our work</div><h2 class="split">Projects built by <em>our team.</em></h2></div><p class="rv">Real software our founders have designed and built, from business systems to AI tools.</p></div>
+<div class="pj" id="pj-home"></div>
+<div class="row" style="margin-top:40px"><a class="btn ghost mag" href="#projects">All projects <i>→</i></a></div>
 </div></div>
 
-<div class="band alt"><div class="wrap">
-<div class="kick">Why SarthiiTECH</div>
-<h2 class="split">Started by three friends who lived the problem.</h2>
+<div class="band" data-shape="4"><div class="wrap">
+<div class="sv-head"><div><div class="kick">Internship tracks</div><h2 class="split">Pick a track. <em>Build a real project.</em></h2></div><p class="rv">Open now for BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer course students. BBA and MBA internships are coming soon.</p></div>
+<div class="tl" id="tl"></div>
+</div></div>
+
+<div class="band" data-shape="5"><div class="wrap">
+<div class="kick">How the internship works</div>
+<h2 class="h2 split">From application to a certificate <em>anyone can verify.</em></h2>
+<div class="proc" id="proc"><svg class="path" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0 C 36 120, 4 220, 20 340 S 36 560, 20 680 S 4 880, 20 1000" fill="none" stroke="rgba(237,233,224,.12)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path id="ppath" d="M20 0 C 36 120, 4 220, 20 340 S 36 560, 20 680 S 4 880, 20 1000" fill="none" stroke="url(#pgrad)" stroke-width="2" vector-effect="non-scaling-stroke" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><defs><linearGradient id="pgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6d3a3"/><stop offset=".6" stop-color="#9ad7cf"/><stop offset="1" stop-color="#aeb4f0"/></linearGradient></defs></svg></div>
+<div class="note rv" style="margin-top:70px"><strong>Clear and honest:</strong> this is a training program. There is no stipend, and we do not promise a job, placement or academic credit. The fee is not announced yet; it will be shown here, with the refund policy, before you pay anything.</div>
+</div></div>
+
+<div class="band" data-shape="1"><div class="wrap">
+<div class="kick">Why us</div>
+<h2 class="h2 split">Started by three friends <em>who lived the problem.</em></h2>
 <div class="why" id="why"></div>
 </div></div>
 
-<div class="band"><div class="wrap prose">
+<div class="band" data-shape="0"><div class="wrap">
 <div class="kick">Questions</div>
-<h2 class="split">Frequently asked questions</h2>
-<div id="faq"></div>
+<h2 class="h2 split">Frequently asked <em>questions.</em></h2>
+<div class="faq" id="faq"></div>
 </div></div>
 
-<div class="band cta"><div class="wrap">
-<h2 class="split">Have a project, or want to learn by building one?</h2>
-<p class="mute fade">Talk to us about your software needs, or follow us for the next internship batch.</p>
-<div class="row fade"><a class="btn mag" href="#contact">Contact us <i>→</i></a><a class="btn ghost mag" href="https://www.linkedin.com/company/104817126/" target="_blank" rel="noopener">Follow on LinkedIn <i>↗</i></a></div>
-</div></div>
-</section>
-
-<!-- PROJECTS -->
-<section class="page" id="p-projects">
-<div class="band"><div class="wrap">
-<div class="kick">Our work</div>
-<h2>Projects</h2>
-<p class="mute" style="max-width:42em">Software designed and built by the SarthiiTECH team. Each card says who built it and links to the live site or code where it is public.</p>
-<div class="pj" id="pj-all"></div>
+<div class="cta" data-shape="6"><div class="wrap">
+<h2 class="big split">Let's <em>build.</em></h2>
+<p class="rv">Have a project in mind, or want to learn by building one? Talk to us, or apply for the internship.</p>
+<div class="row rv"><a class="btn mag" href="#contact">Contact us <i>→</i></a><a class="btn ghost mag" href="#apply">Apply now <i>→</i></a><a class="btn ghost mag" href="https://www.linkedin.com/company/104817126/" target="_blank" rel="noopener">LinkedIn <i>↗</i></a></div>
 </div></div>
 </section>
 
-<!-- SERVICES -->
-<section class="page" id="p-services">
-<div class="band"><div class="wrap">
-<h2>IT services</h2>
-<p class="prose">We take on small and mid-size software work for individuals, startups, schools and local businesses. Every project starts with a written scope, timeline and quote.</p>
-<div class="svc" id="svc-all"></div>
-<h3 style="margin-top:36px">How we work with clients</h3>
+<!-- ================= PROJECTS ================= -->
+<section class="page" id="p-projects" data-shape="3">
+<div class="ph wrap"><div class="kick">Our work</div><h1 class="hl"><span class="line-mask"><span>Projects</span></span></h1><p class="rv">Software designed and built by the SarthiiTECH team. Each card says who built it and links to the live site or code where it is public.</p></div>
+<div class="wrap" style="padding-bottom:130px"><div class="pj" id="pj-all" style="margin-top:0"></div></div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="page" id="p-services" data-shape="2">
+<div class="ph wrap"><div class="kick">IT services</div><h1 class="hl"><span class="line-mask"><span>What we <em class="gt">build</em></span></span></h1><p class="rv">We take on small and mid-size software work for individuals, startups, schools and local businesses. Every project starts with a written scope, timeline and quote.</p></div>
+<div class="wrap" style="padding-bottom:130px">
+<div class="grid" id="svc-all"></div>
+<h2 class="sec-t">How we work with clients</h2>
 <div class="steps" id="csteps"></div>
-<div class="note" style="margin-top:28px">Want something built? Email us at <a href="mailto:sarthiitech@gmail.com">sarthiitech@gmail.com</a> with a short description of what you need.</div>
-</div></div>
+<div class="note" style="margin-top:40px">Want something built? Email us at <a href="mailto:sarthiitech@gmail.com" style="color:var(--gold)">sarthiitech@gmail.com</a> with a short description of what you need.</div>
+</div>
 </section>
 
-<!-- PROGRAMS -->
-<section class="page" id="p-programs">
-<div class="band"><div class="wrap">
-<h2>Internship tracks</h2>
-<p class="prose">Every track is 100% online and project-based. You pick one track and one duration. Currently open for <strong>BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer course</strong> students. Internships for <strong>BBA and MBA</strong> are coming soon.</p>
-<div class="grid tk" id="tracks"></div>
-<h3 style="margin-top:36px">Sample 1-month plan (Web Development)</h3>
-<p style="color:var(--mute);margin:0">Example only. Longer durations add bigger features, more reviews and a second project.</p>
+<!-- ================= PROGRAMS ================= -->
+<section class="page" id="p-programs" data-shape="4">
+<div class="ph wrap"><div class="kick">Internship program</div><h1 class="hl"><span class="line-mask"><span>Internship <em class="gt">tracks</em></span></span></h1><p class="rv">Every track is 100% online and project-based. You pick one track and one duration. Currently open for <strong>BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer course</strong> students. Internships for <strong>BBA and MBA</strong> are coming soon.</p></div>
+<div class="wrap" style="padding-bottom:130px">
+<div class="grid" id="tracks"></div>
+<h2 class="sec-t">Sample 1-month plan (Web Development)</h2>
+<p class="mute" style="margin:0">Example only. Longer durations add bigger features, more reviews and a second project.</p>
 <div class="plan" id="plan"></div>
-<h3 style="margin-top:36px">Durations</h3>
+<h2 class="sec-t">Durations</h2>
 <div class="dur"><span>1 month</span><span>45 days</span><span>2 months</span><span>3 months</span><span>6 months</span></div>
-<h3 style="margin-top:36px">Fee</h3>
-<div class="note"><span class="tbd">TBD</span> The program fee is not announced yet. When it is, the exact amount for each duration, what it covers and the refund policy will be shown here, before you apply. Payments will only be accepted into the company's own business account, with a numbered receipt.</div>
-<h3 style="margin-top:36px">Applications</h3>
-<p>Applications are open. Choose your track and duration and fill a short form. Applying is not a payment and does not commit you to anything.</p>
-<a class="btn mag" href="#apply">Apply now <i>→</i></a>
-</div></div>
+<h2 class="sec-t">Fee</h2>
+<div class="note" style="margin-top:14px"><span class="tbd">TBD</span> The program fee is not announced yet. When it is, the exact amount for each duration, what it covers and the refund policy will be shown here, before you apply. Payments will only be accepted into the company's own business account, with a numbered receipt.</div>
+<h2 class="sec-t">Applications</h2>
+<p class="mute">Applications are open. Choose your track and duration and fill a short form. Applying is not a payment and does not commit you to anything.</p>
+<div class="row"><a class="btn mag" href="#apply">Apply now <i>→</i></a><a class="btn ghost mag" href="#how">How it works <i>→</i></a></div>
+</div>
 </section>
 
-<!-- HOW -->
-<section class="page" id="p-how">
-<div class="band"><div class="wrap">
-<h2>How the internship works</h2>
-<div class="steps" id="steps"></div>
-<h3 style="margin-top:36px">Who can apply</h3>
-<div class="grid"><div class="card"><span class="tag">Open now</span><h3>BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer courses</h3><p>Students and recent graduates of these courses, aged 18 or older, who know the basics of their chosen track.</p></div><div class="card"><span class="tag" style="background:var(--pink);color:#022840">Coming soon</span><h3>BBA and MBA</h3><p>Internships for BBA and MBA students are being planned. Dates and details will be announced on this website and our LinkedIn page.</p></div></div>
-<h3 style="margin-top:36px">To complete the program</h3>
-<div class="grid">
+<!-- ================= HOW ================= -->
+<section class="page" id="p-how" data-shape="5">
+<div class="ph wrap"><div class="kick">Internship program</div><h1 class="hl"><span class="line-mask"><span>How it <em class="gt">works</em></span></span></h1></div>
+<div class="wrap" style="padding-bottom:130px">
+<div class="steps" id="steps" style="margin-top:0"></div>
+<h2 class="sec-t">Who can apply</h2>
+<div class="grid" style="margin-top:18px"><div class="card"><span class="tag">Open now</span><h3>BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer courses</h3><p>Students and recent graduates of these courses, aged 18 or older, who know the basics of their chosen track.</p></div><div class="card"><span class="tag soon">Coming soon</span><h3>BBA and MBA</h3><p>Internships for BBA and MBA students are being planned. Dates and details will be announced on this website and our LinkedIn page.</p></div></div>
+<h2 class="sec-t">To complete the program</h2>
+<div class="grid" style="margin-top:18px">
 <div class="card"><h3>75% attendance</h3><p>Of the scheduled training and review sessions.</p></div>
 <div class="card"><h3>80% milestones</h3><p>Of your project milestones submitted on time.</p></div>
 <div class="card"><h3>60 / 100 score</h3><p>On the final project evaluation rubric.</p></div>
 <div class="card"><h3>LinkedIn post</h3><p>Within 14 days of the end: a public post showing your project, tagging SarthiiTECH. Needed for the certificate.</p></div>
 </div>
 <div class="note" style="margin-top:24px">You must be 18 or older to apply.</div>
-</div></div>
+<div class="row" style="margin-top:34px"><a class="btn mag" href="#apply">Apply now <i>→</i></a></div>
+</div>
 </section>
 
-<!-- ABOUT -->
-<section class="page" id="p-about">
-<div class="band"><div class="wrap prose">
-<h2>About SarthiiTECH</h2>
-<p>SarthiiTECH was started by three friends who saw the same problem in college: students finish degrees having studied a lot of theory, but most have never built and shipped a real project, had their code reviewed, or worked the way an actual software team works. Internships that teach this are hard to find, especially for students outside big cities.</p>
-<p>We started SarthiiTECH in 2023 and decided to fix it the way we know best, by building. SarthiiTECH works as an IT company, taking on real software work, and runs a project-based internship program alongside it, so students learn on the same kind of problems we solve every day.</p>
-<p>"Sarthi" means a guide who drives you forward. That is the role we want to play for every student who works with us.</p>
-<h3>Team</h3>
-<div class="grid" style="margin-top:12px">
+<!-- ================= ABOUT ================= -->
+<section class="page" id="p-about" data-shape="1">
+<div class="ph wrap"><div class="kick">About</div><h1 class="hl"><span class="line-mask"><span>About <em class="gt">SarthiiTECH</em></span></span></h1></div>
+<div class="wrap" style="padding-bottom:130px">
+<div class="panel prose" style="max-width:none">
+<p style="font-size:clamp(20px,2vw,26px);line-height:1.5;color:var(--ink);max-width:36em;margin-top:0">SarthiiTECH was started by three friends who saw the same problem in college: students finish degrees having studied a lot of theory, but most have never built and shipped a real project, had their code reviewed, or worked the way an actual software team works. Internships that teach this are hard to find, especially for students outside big cities.</p>
+<p style="max-width:44em">We started SarthiiTECH in 2023 and decided to fix it the way we know best, by building. SarthiiTECH works as an IT company, taking on real software work, and runs a project-based internship program alongside it, so students learn on the same kind of problems we solve every day.</p>
+<p style="max-width:44em">"Sarthi" means a guide who drives you forward. That is the role we want to play for every student who works with us.</p>
+</div>
+<h2 class="sec-t">Team</h2>
+<div class="grid" style="margin-top:18px">
 <div class="card"><h3>Vikash Kumar</h3><p>Founder</p></div>
 <div class="card"><h3>Aditya R Gupta</h3><p>Co-founder and CEO. Strategy, project design and code review</p></div>
 <div class="card"><h3>Sonu Kumar</h3><p>Co-founder. Training and project development</p></div>
 </div>
-<h3>Registration</h3>
-<p>SarthiiTECH Solutions is registered under Udyam (MSME), registration number UDYAM-BR-35-0029073, since 2024. Udyam registration is a business registration; it is not an accreditation or endorsement of our training program.</p>
-</div></div>
+<h2 class="sec-t">Registration</h2>
+<p class="mute" style="max-width:46em">SarthiiTECH Solutions is registered under Udyam (MSME), registration number UDYAM-BR-35-0029073, since 2024. Udyam registration is a business registration; it is not an accreditation or endorsement of our training program.</p>
+</div>
 </section>
 
 <!-- APPLY -->
-<section class="page" id="p-apply">
-<div class="band"><div class="wrap">
-<h2>Apply for an internship</h2>
+<section class="page" id="p-apply" data-shape="4">
+<div class="band" style="padding-top:110px"><div class="wrap">
+<div class="kick">Internships</div><h1 class="hl" style="font-size:clamp(50px,8vw,112px);line-height:.95;letter-spacing:-.035em;margin-bottom:26px"><span class="line-mask"><span>Apply for an internship</span></span></h1>
 <p class="prose" style="color:var(--mute)">Pick the track you want, fill your details and submit. We review every application and reply by email to selected candidates. Applying does not commit you to anything: no fee is taken at this stage, and the fee (when announced) is shown before you accept an offer.</p>
 <form id="af" class="af" novalidate>
 <fieldset><legend>1. Choose your track</legend>
@@ -395,9 +515,9 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 </section>
 
 <!-- VERIFY -->
-<section class="page" id="p-verify">
-<div class="band"><div class="wrap prose">
-<h2>Verify a certificate</h2>
+<section class="page" id="p-verify" data-shape="1">
+<div class="band" style="padding-top:110px"><div class="wrap prose">
+<div class="kick">Certificates</div><h1 class="hl" style="font-size:clamp(50px,8vw,112px);line-height:.95;letter-spacing:-.035em;margin-bottom:26px"><span class="line-mask"><span>Verify a certificate</span></span></h1>
 <p>Every SarthiiTECH certificate carries a unique ID in the format <strong>ST-YY-TRACK-NNNN</strong> (for example ST-27-WD-0001). Enter it below to check it.</p>
 <form id="vf"><label for="cid" style="flex-basis:100%">Certificate ID</label><input id="cid" placeholder="ST-27-WD-0001" autocomplete="off"><button class="btn" type="submit">Verify</button></form>
 <div id="vres" aria-live="polite"></div>
@@ -406,9 +526,9 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 </section>
 
 <!-- CONTACT -->
-<section class="page" id="p-contact">
-<div class="band"><div class="wrap prose">
-<h2>Contact</h2>
+<section class="page" id="p-contact" data-shape="0">
+<div class="band" style="padding-top:110px"><div class="wrap prose">
+<div class="kick">Get in touch</div><h1 class="hl" style="font-size:clamp(50px,8vw,112px);line-height:.95;letter-spacing:-.035em;margin-bottom:26px"><span class="line-mask"><span>Contact</span></span></h1>
 <div class="grid">
 <div class="card"><h3>Office</h3><p style="font-size:14px">SarthiiTECH Solutions<br>Mahodipur Premises, Near Mathura Public School<br>Mahodipur, Siwan, Bihar 841226, India</p></div>
 <div class="card"><h3>Email</h3><p><a href="mailto:sarthiitech@gmail.com">sarthiitech@gmail.com</a></p></div>
@@ -418,7 +538,7 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 </section>
 
 <!-- TERMS -->
-<section class="page" id="p-terms"><div class="band"><div class="wrap prose legal">
+<section class="page" id="p-terms" data-shape="6"><div class="band" style="padding-top:110px"><div class="wrap prose legal panel" style="max-width:900px">
 <h2>Internship Program Terms and Conditions</h2>
 <div class="note"><span class="tbd">DRAFT</span> To be reviewed before publishing. Last updated: [date of publishing].</div>
 <p>These terms apply to the internship and training program ("Program") run by SarthiiTECH Solutions ("SarthiiTECH", "we"). By accepting an offer letter you agree to them. Please read them before you join or pay anything.</p>
@@ -453,7 +573,7 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 </div></div></section>
 
 <!-- REFUND -->
-<section class="page" id="p-refund"><div class="band"><div class="wrap prose legal">
+<section class="page" id="p-refund" data-shape="6"><div class="band" style="padding-top:110px"><div class="wrap prose legal panel" style="max-width:900px">
 <h2>Refund Policy</h2>
 <div class="note"><span class="tbd">DRAFT</span> Applies only once a fee is introduced. Shown before any payment.</div>
 <ol>
@@ -466,7 +586,7 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 </div></div></section>
 
 <!-- PRIVACY -->
-<section class="page" id="p-privacy"><div class="band"><div class="wrap prose legal">
+<section class="page" id="p-privacy" data-shape="6"><div class="band" style="padding-top:110px"><div class="wrap prose legal panel" style="max-width:900px">
 <h2>Privacy Notice</h2>
 <div class="note"><span class="tbd">DRAFT</span> To be reviewed before publishing.</div>
 <h3>What we collect</h3>
@@ -480,21 +600,26 @@ footer .brand{display:inline-flex;margin-bottom:10px}
 <h3>Your rights</h3>
 <p>You can ask to see, correct or delete your data, or withdraw consent, by writing to <a href="mailto:sarthiitech@gmail.com">sarthiitech@gmail.com</a>.</p>
 </div></div></section>
+
 </main>
 
-<footer class="band"><div class="wrap">
-<div><a class="logo brand" href="#home"><img src="assets/icon.png" alt="" style="height:44px;width:auto"><span>SarthiiTECH <small>Solutions</small></span></a><p>SarthiiTECH Solutions<br>Udyam: UDYAM-BR-35-0029073<br><small style="font-size:13px">Mahodipur Premises, Near Mathura Public School, Mahodipur, Siwan, Bihar 841226</small></p></div>
+<footer><div class="wrap">
+<div class="fgrid">
+<div><a class="brand" href="#home" style="padding:0"><img src="assets/icon.png" alt="" style="height:40px"><span>SarthiiTECH <small>Solutions</small></span></a><p>IT services and a project-based internship program.<br>Udyam: UDYAM-BR-35-0029073</p><small>Mahodipur Premises, Near Mathura Public School, Mahodipur, Siwan, Bihar 841226</small></div>
 <div><strong>Company</strong><a href="#services">Services</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a><a href="mailto:sarthiitech@gmail.com">sarthiitech@gmail.com</a><a href="https://www.linkedin.com/company/104817126/" target="_blank" rel="noopener">SarthiiTECH on LinkedIn</a></div>
-<div><strong>Internships</strong><a href="#programs">Tracks</a><a href="#how">How it works</a><a href="#verify">Verify certificate</a></div>
+<div><strong>Internships</strong><a href="#programs">Tracks</a><a href="#how">How it works</a><a href="#apply">Apply now</a><a href="#verify">Verify certificate</a></div>
 <div><strong>Policies</strong><a href="#terms">Terms and Conditions</a><a href="#refund">Refund Policy</a><a href="#privacy">Privacy Notice</a></div>
-</div><div class="big-foot" aria-hidden="true">SarthiiTECH</div></footer>
+</div>
+<div class="bigword" aria-hidden="true">SarthiiTECH</div>
+<div class="fbot"><span>© 2023–2026 SarthiiTECH Solutions</span><span>Made in Siwan, Bihar</span></div>
+</div></footer>
 <script>
 {
 const why=[["Builders who teach","The people who train you write and review code themselves."],["Real projects, not videos","You leave with a working project on your GitHub that you can explain in an interview."],["Honest and written down","Fee, refund policy and every condition are shown before you join. No hidden charges, no fake promises."],["Verifiable certificates","Each certificate has a unique ID that anyone can check on this site."],["Fully online","Join from any city or college; all sessions and reviews happen online."],["Code review like a team","Pull requests, feedback and fixes, the way professional software teams work."]];
 document.getElementById('why').innerHTML=why.map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
 const tech=["HTML","CSS","JavaScript","React","Node.js","Python","Django","Flask","SQL","MongoDB","Pandas","Power BI","Scikit-learn","TensorFlow","Flutter","Git","GitHub"];
 
-const faq=[["Is the internship online?","Yes. Training sessions, doubt sessions, project work and code review are all online."],["Is there a stipend?","No. This is a training program, and there is no stipend."],["Is there a fee?","The fee is not announced yet. When it is, the exact amount, what it covers and the refund policy will be shown on this website before you apply."],["Do you guarantee a job or placement?","No. We do not promise a job, placement or academic credit. You get real project experience, code review and a verifiable certificate for completed work."],["Who can apply?","Right now, students and recent graduates of BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer courses, aged 18 or older. Internships for BBA and MBA students are coming soon."],["Do I need to post on LinkedIn?","Yes, for the certificate. Within 14 days after your program ends, post your project (demo video or screenshot) on LinkedIn, tag SarthiiTECH and send us the link. Write it honestly, in your own words."],["Who owns my project code?","You do. We only ask for the right to show it as student work, with your name. We never sell it or use it for a client without a separate written agreement with you."],["How can someone check my certificate?","Every certificate has a unique ID. Anyone can enter it on our Verify certificate page."],["Who owns the project I build?","You own your code. We may show it as a showcase with credit to you, and we never sell it without a separate written agreement."]];
+const faq=[["Is the internship online?","Yes. Training sessions, doubt sessions, project work and code review are all online."],["Is there a stipend?","No. This is a training program, and there is no stipend."],["Is there a fee?","The fee is not announced yet. When it is, the exact amount, what it covers and the refund policy will be shown on this website before you apply."],["Do you guarantee a job or placement?","No. We do not promise a job, placement or academic credit. You get real project experience, code review and a verifiable certificate for completed work."],["Who can apply?","Right now, students and recent graduates of BCA, MCA, B.Tech, M.Tech, B.Sc Computer Science and other computer courses, aged 18 or older. Internships for BBA and MBA students are coming soon."],["Do I need to post on LinkedIn?","Yes, for the certificate. Within 14 days after your program ends, post your project (demo video or screenshot) on LinkedIn, tag SarthiiTECH and send us the link. Write it honestly, in your own words."],["Who owns my project code?","You do. We only ask for the right to show it as student work, with your name. We never sell it or use it for a client without a separate written agreement with you."],["How can someone check my certificate?","Every certificate has a unique ID. Anyone can enter it on our Verify certificate page."]];
 document.getElementById('faq').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 const plan=[["Week 1","Setup, Git and GitHub, HTML and CSS layout, project brief"],["Week 2","JavaScript, responsive design, first milestone review"],["Week 3","Framework, API data, core features, code review"],["Week 4","Testing, deploy, final demo and evaluation"]];
 document.getElementById('plan').innerHTML=plan.map(p=>`<div><i>${p[0]}</i><span>${p[1]}</span></div>`).join('');
@@ -557,35 +682,44 @@ const c=certs[id];r.innerHTML=c?`<div class="note"><strong>Valid certificate</st
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
 <script>
-{
+(()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE=matchMedia('(pointer:fine)').matches;
-const MOB=innerWidth<900;
-const PORT=innerHeight>innerWidth*1.05;
+const MOB=()=>innerWidth<760;
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
-const hasG=typeof gsap!=='undefined';
-if(hasG&&typeof ScrollTrigger!=='undefined')gsap.registerPlugin(ScrollTrigger);
+const hasG=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
+if(hasG)gsap.registerPlugin(ScrollTrigger);
+if(RM)document.documentElement.classList.add('rm');
+if(!hasG)document.documentElement.classList.add('no-js');
 
-/* ---------- home content ---------- */
+/* ================= content ================= */
 const langs=["Python","Java","JavaScript","Flutter","C","C++","Go","Rust","Kotlin","PHP"];
 const stack=["React","Node.js","Django","Flask","SQL","MongoDB","Pandas","Power BI","TensorFlow","Firebase","Git","Docker"];
 const row=a=>{const h=a.map(t=>`<span>${t}</span><i>✦</i>`).join('');return h+h};
 $('#mq1').innerHTML=row(langs);$('#mq2').innerHTML=row(stack);
-const icons=[
-'<path d="M4 8h36v28H4z M4 14h36 M9 11h1 M13 11h1" />',
-'<path d="M6 6h32v24H6z M14 38h16 M22 30v8 M12 14l5 5-5 5 M21 24h10"/>',
-'<path d="M14 4h16v36H14z M20 34h4"/>',
-'<path d="M6 38V22 M16 38V12 M26 38V18 M36 38V6"/>',
-'<path d="M22 6a8 8 0 0 1 8 8v2a8 8 0 0 1-16 0v-2a8 8 0 0 1 8-8z M10 38c2-7 7-10 12-10s10 3 12 10 M34 10l4-4 M10 10 6 6"/>',
-'<path d="M28 6a10 10 0 0 0-9 14L6 33l5 5 13-13a10 10 0 0 0 14-9l-6 6-6-6z"/>'];
-const svcs=[["Websites","Business websites, landing pages and portfolios that load fast and work on every phone."],["Web applications","Custom dashboards, portals and booking or management systems with a secure back end."],["Mobile apps","Cross-platform Android and iOS apps, from design to store-ready build."],["Data and dashboards","Clean your data and turn it into reports and dashboards that answer real questions."],["AI and automation","Chatbots, document processing and small machine learning models that save manual work."],["Maintenance and support","Fixes, updates and hosting help for existing websites and apps."]];
-$('#svc-home').innerHTML=svcs.map((s,i)=>`<div class="card"><svg class="ic" viewBox="0 0 44 44" fill="none" stroke="url(#ig)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[i]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')+'<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#79b6dc"/><stop offset="1" stop-color="#7fd1bd"/></linearGradient></defs></svg>';
-const T=[["WD","Web Development","Build and deploy a responsive web app.",["HTML, CSS, JavaScript","React","REST APIs","Git and deployment"],"Example: event booking site, portfolio builder"],["PF","Python Full Stack","A complete app with a Python back end and database.",["Python, Django or Flask","SQL databases","Auth and security basics","Front end integration"],"Example: library or inventory system"],["AI","AI / ML","Prepare data, train and evaluate models on a real dataset.",["Python, NumPy, Pandas","Scikit-learn","Model evaluation","Intro to deep learning"],"Example: spam classifier, price predictor"],["DA","Data Analyst","Turn a raw dataset into clear dashboards and findings.",["Excel","SQL","Python for analysis","Power BI dashboards"],"Example: sales or results dashboard"],["AD","App Development","A cross-platform mobile app, from screens to release build.",["Flutter and Dart","State management","Firebase or REST back end","Play Store-ready build"],"Example: expense tracker, attendance app"]];
-$('#hzrow').innerHTML=T.map(t=>`<div class="tp"><div class="code gt">${t[0]}</div><h3 style="font-size:28px;font-weight:500">${t[1]}</h3><p class="mute" style="margin:0">${t[2]}</p><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul><em>${t[4]}</em></div>`).join('')+`<div class="tp" style="justify-content:center"><h3 style="font-size:28px;font-weight:500">Durations</h3><div class="dur" style="margin:14px 0 22px"><span>1 month</span><span>45 days</span><span>2 months</span><span>3 months</span><span>6 months</span></div><a class="btn mag" href="#programs" style="align-self:flex-start">Track details <i>→</i></a></div>`;
-const P=[["Apply","Fill the application with your skills, college and availability."],["Selection","We review every application and send an offer letter to selected candidates."],["Onboarding","You accept the terms, get your Intern ID and your project."],["Build","Weekly milestones, live training sessions and mentor code review."],["Complete","Final demo. Verified work earns a certificate with a unique ID that anyone can check on this site."]];
-$('#proc').insertAdjacentHTML('beforeend',P.map(p=>`<div class="st"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join(''));
 
-/* ---------- projects ---------- */
+const G='stroke="url(#vg)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const viz=[
+/* websites */`<svg viewBox="0 0 400 250"><rect x="60" y="34" width="280" height="182" rx="12" ${G}/><path d="M60 62h280" ${G}/><circle cx="78" cy="48" r="4" fill="#e6d3a3"/><circle cx="92" cy="48" r="4" fill="#9ad7cf"/><circle cx="106" cy="48" r="4" fill="#aeb4f0"/><rect class="dr" x="82" y="82" width="150" height="16" rx="8" fill="#e6d3a3" opacity=".85"/><rect class="dr d2" x="82" y="108" width="110" height="10" rx="5" fill="#9ad7cf" opacity=".6"/><rect class="dr d3" x="82" y="140" width="72" height="56" rx="8" fill="#232c40"/><rect class="dr d4" x="164" y="140" width="72" height="56" rx="8" fill="#232c40"/><rect class="dr d5" x="246" y="140" width="72" height="56" rx="8" fill="#232c40"/><circle cx="282" cy="98" r="22" ${G}><animate attributeName="r" values="18;24;18" dur="4s" repeatCount="indefinite"/></circle></svg>`,
+/* web apps */`<svg viewBox="0 0 400 250"><rect x="40" y="30" width="320" height="190" rx="12" ${G}/><path d="M110 30v190" ${G}/><g fill="#232c40"><rect x="54" y="52" width="42" height="10" rx="5"/><rect x="54" y="74" width="42" height="10" rx="5"/><rect x="54" y="96" width="42" height="10" rx="5"/></g><path d="M130 180 L170 140 L205 160 L250 100 L290 120 L340 70" ${G} stroke-dasharray="400" stroke-dashoffset="400"><animate attributeName="stroke-dashoffset" values="400;0;0;400" keyTimes="0;.4;.8;1" dur="6s" repeatCount="indefinite"/></path><circle cx="340" cy="70" r="5" fill="#e6d3a3"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.35;.42;.8;1" dur="6s" repeatCount="indefinite"/></circle><rect x="130" y="196" width="210" height="1" fill="#2b3344"/></svg>`,
+/* mobile */`<svg viewBox="0 0 400 250"><rect x="150" y="20" width="100" height="210" rx="18" ${G}/><rect x="186" y="30" width="28" height="6" rx="3" fill="#2b3344"/><rect class="dr" x="166" y="56" width="68" height="40" rx="8" fill="#232c40"/><rect class="dr d2" x="166" y="104" width="50" height="8" rx="4" fill="#e6d3a3"/><rect class="dr d3" x="166" y="120" width="62" height="8" rx="4" fill="#9ad7cf" opacity=".7"/><rect class="dr d4" x="166" y="144" width="68" height="30" rx="8" fill="#232c40"/><circle cx="200" cy="206" r="9" ${G}/><path d="M290 80c14 10 14 40 0 50M310 66c24 18 24 60 0 78" ${G} opacity=".6"><animate attributeName="opacity" values=".2;.8;.2" dur="2.4s" repeatCount="indefinite"/></path></svg>`,
+/* data */`<svg viewBox="0 0 400 250"><path d="M50 210h300" stroke="#2b3344" stroke-width="2"/>${[60,110,85,150,120,175,140].map((h,i)=>`<rect x="${70+i*40}" y="${210-h}" width="24" height="${h}" rx="5" fill="url(#vg)" opacity="${.45+i*.07}"><animate attributeName="height" values="${h*.4};${h};${h*.4}" dur="${3+i*.3}s" repeatCount="indefinite"/><animate attributeName="y" values="${210-h*.4};${210-h};${210-h*.4}" dur="${3+i*.3}s" repeatCount="indefinite"/></rect>`).join('')}</svg>`,
+/* AI */`<svg viewBox="0 0 400 250">${(()=>{const L=[[90,[70,125,180]],[200,[50,100,150,200]],[310,[95,155]]];let s='';L.forEach((l,i)=>{if(i<L.length-1)l[1].forEach(a=>L[i+1][1].forEach(b=>{s+=`<line x1="${l[0]}" y1="${a}" x2="${L[i+1][0]}" y2="${b}" stroke="#2b3344" stroke-width="1.5"/>`}))});L.forEach((l,i)=>l[1].forEach((y,j)=>{s+=`<circle cx="${l[0]}" cy="${y}" r="11" fill="#0b0f18" ${G}/><circle cx="${l[0]}" cy="${y}" r="4" fill="${['#e6d3a3','#9ad7cf','#aeb4f0'][i]}"><animate attributeName="opacity" values=".2;1;.2" dur="2s" begin="${(i*.4+j*.15).toFixed(2)}s" repeatCount="indefinite"/></circle>`}));return s})()}</svg>`,
+/* maintenance */`<svg viewBox="0 0 400 250"><g transform="translate(170 125)"><g><path d="M0-62l10 0 4 16 13 6 14-9 14 14-9 14 6 13 16 4v20l-16 4-6 13 9 14-14 14-14-9-13 6-4 16h-20l-4-16-13-6-14 9-14-14 9-14-6-13-16-4v-20l16-4 6-13-9-14 14-14 14 9 13-6 4-16z" transform="translate(-10 -10) scale(.9)" ${G}/><circle r="22" ${G}/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/></g></g><g transform="translate(268 92)"><g><circle r="30" ${G} stroke-dasharray="8 7"/><circle r="10" fill="#e6d3a3"/><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="9s" repeatCount="indefinite"/></g></g><path d="M240 180l40 0M240 196l70 0" stroke="#2b3344" stroke-width="6" stroke-linecap="round"/></svg>`];
+const svcs=[["Websites","Business websites, landing pages and portfolios that load fast and work on every phone."],["Web applications","Custom dashboards, portals and booking or management systems with a secure back end."],["Mobile apps","Cross-platform Android and iOS apps, from design to store-ready build."],["Data and dashboards","Clean your data and turn it into reports and dashboards that answer real questions."],["AI and automation","Chatbots, document processing and small machine learning models that save manual work."],["Maintenance and support","Fixes, updates and hosting help for existing websites and apps."]];
+$('#stack').innerHTML=svcs.map((s,i)=>`<article class="sc" style="--i:${i}"><div class="n">0${i+1}</div><div><h3>${s[0]}</h3><p>${s[1]}</p></div><div class="viz">${viz[i]}</div></article>`).join('')+'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6d3a3"/><stop offset=".55" stop-color="#9ad7cf"/><stop offset="1" stop-color="#aeb4f0"/></linearGradient></defs></svg>';
+
+const TR=[["WD","Web Development","HTML, CSS, JavaScript, React, REST APIs, Git and deployment"],["PF","Python Full Stack","Python, Django or Flask, SQL databases, auth and security basics"],["AI","AI / ML","Python, NumPy, Pandas, scikit-learn, model evaluation, intro to deep learning"],["DA","Data Analyst","Excel, SQL, Python for analysis, Power BI dashboards"],["AD","App Development","Flutter and Dart, state management, Firebase or REST back end"],["MK","BBA / MBA (Marketing)","Coming soon"]];
+$('#tl').innerHTML=TR.map(t=>`<a class="tr${t[0]==='MK'?' soon':''}" href="${t[0]==='MK'?'#programs':'#apply'}"><span class="c">${t[0]}</span><h3>${t[1]}</h3><p>${t[2]}</p><span class="ar" aria-hidden="true">→</span></a>`).join('');
+
+const P=[["Apply","Fill the application with your skills, college and availability."],["Selection","We review every application and send an offer letter to selected candidates."],["Onboarding","You accept the terms, get your Intern ID and your project."],["Build","Weekly milestones, live training sessions and mentor code review."],["Complete","Final demo. Verified work earns a certificate with a unique ID that anyone can check on this site."]];
+$('#proc').insertAdjacentHTML('beforeend',P.map((p,i)=>`<div class="st"><span class="d"></span><i>STEP 0${i+1}</i><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join(''));
+
+const wi=['<path d="M8 32V14l12-8 12 8v18M15 32V20h10v12"/>','<path d="M6 10h28v20H6zM6 16h28M12 24h6"/>','<path d="M20 4l14 6v10c0 9-6 14-14 16C12 34 6 29 6 20V10z M14 20l4 4 8-8"/>','<path d="M8 6h24v28H8zM14 14h12M14 20h12M14 26h6"/>','<circle cx="20" cy="20" r="14"/><path d="M6 20h28M20 6c5 5 5 23 0 28M20 6c-5 5-5 23 0 28"/>','<path d="M10 12l-6 8 6 8M30 12l6 8-6 8M23 8l-6 24"/>'];
+$$('#why>div').forEach((d,i)=>d.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 40 40" fill="none" stroke="url(#vg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${wi[i%wi.length]}</svg>`));
+$('#faq').classList.add('faq');
+
+/* ================= projects ================= */
 const PJ=[
 {n:"AI-driven attendance system",k:"ai",by:"Aditya R Gupta",d:"Marks attendance automatically using face recognition, instead of manual registers or roll calls.",t:["Python","AI","Face recognition"],l:[],note:"Private code"},
 {n:"FazalERP",k:"erp",by:"Sonu Kumar",d:"A web-based ERP for a mobile shop: day-to-day business records in one place.",t:["Web app","ERP"],l:[["Live site","https://fazalmobile.free.je"]]},
@@ -599,142 +733,236 @@ const PJ=[
 {n:"Crypto Wallet",k:"wallet",by:"Sonu Kumar",d:"A Flask web app to create Ethereum wallets, send transactions and view transaction history, using Web3.py.",t:["Python","Flask","Web3.py"],l:[["GitHub","https://github.com/sourya74/CRYPTO_WALLET"]]},
 {n:"Video Generation",k:"video",by:"Sonu Kumar",d:"Turns a text prompt and a music file into a video: Stable Diffusion creates the frames and the audio is added on top.",t:["Python","Stable Diffusion"],l:[["GitHub","https://github.com/sourya74/video_generation"]]}];
 const art={
-ai:'<circle cx="200" cy="105" r="38" fill="none" stroke="url(#pg)" stroke-width="3"/><circle cx="200" cy="98" r="12" fill="none" stroke="#b6e4dd" stroke-width="3"/><path d="M178 128c6-10 14-14 22-14s16 4 22 14" fill="none" stroke="#b6e4dd" stroke-width="3"/><path d="M150 70h-14v-14M250 70h14v-14M150 140h-14v14M250 140h14v14" fill="none" stroke="#7fd1bd" stroke-width="3"/><rect x="290" y="70" width="70" height="10" rx="5" fill="#7fd1bd" opacity=".7"/><rect x="290" y="90" width="50" height="10" rx="5" fill="#79b6dc" opacity=".5"/><rect x="290" y="110" width="60" height="10" rx="5" fill="#79b6dc" opacity=".35"/>',
-erp:'<rect x="60" y="60" width="120" height="90" rx="10" fill="#14324a"/><path d="M75 130l25-25 20 15 40-40" fill="none" stroke="url(#pg)" stroke-width="4"/><rect x="200" y="60" width="140" height="24" rx="6" fill="#14324a"/><rect x="200" y="94" width="140" height="24" rx="6" fill="#14324a"/><rect x="200" y="128" width="140" height="22" rx="6" fill="#14324a"/><rect x="208" y="68" width="60" height="8" rx="4" fill="#7fd1bd"/><rect x="208" y="102" width="90" height="8" rx="4" fill="#79b6dc"/><rect x="208" y="135" width="40" height="8" rx="4" fill="#b6e4dd"/>',
-stay:'<path d="M120 150V95l50-35 50 35v55z" fill="#14324a" stroke="url(#pg)" stroke-width="3"/><rect x="155" y="115" width="30" height="35" rx="4" fill="#7fd1bd" opacity=".8"/><path d="M240 150V110l40-28 40 28v40z" fill="#12304a" stroke="#79b6dc" stroke-width="2"/><rect x="268" y="122" width="24" height="28" rx="3" fill="#79b6dc" opacity=".7"/><circle cx="330" cy="55" r="14" fill="#b6e4dd" opacity=".8"/>',
-app:'<rect x="140" y="40" width="70" height="125" rx="12" fill="#14324a" stroke="url(#pg)" stroke-width="3"/><rect x="152" y="62" width="46" height="8" rx="4" fill="#7fd1bd"/><rect x="152" y="78" width="36" height="8" rx="4" fill="#79b6dc"/><rect x="152" y="94" width="42" height="8" rx="4" fill="#b6e4dd" opacity=".7"/><path d="M262 70a22 22 0 0 1 44 0v22l8 12h-60l8-12z" fill="none" stroke="#7fd1bd" stroke-width="3"/><circle cx="284" cy="114" r="6" fill="#7fd1bd"/>',
-chart:'<g stroke="#79b6dc" stroke-width="2">'+[0,1,2,3,4,5,6,7,8].map(i=>{const x=70+i*30,o=60+((i*37)%50),c=o+((i%2)?30:-22);return `<line x1="${x}" y1="${Math.min(o,c)-12}" x2="${x}" y2="${Math.max(o,c)+12}"/><rect x="${x-8}" y="${Math.min(o,c)}" width="16" height="${Math.abs(c-o)}" fill="${(i%2)?'#7fd1bd':'#14324a'}"/>`}).join('')+'</g><path d="M60 150l60-30 60 10 60-40 60 15 40-30" fill="none" stroke="url(#pg)" stroke-width="3"/>',
-video:'<rect x="90" y="45" width="220" height="120" rx="12" fill="#14324a" stroke="url(#pg)" stroke-width="3"/><path d="M185 80v50l42-25z" fill="#7fd1bd"/><rect x="90" y="172" width="220" height="6" rx="3" fill="#1e3848"/><rect x="90" y="172" width="120" height="6" rx="3" fill="#79b6dc"/>',
-bars:'<g fill="url(#pg)">'+[50,80,65,110,90,125,100].map((h,i)=>`<rect x="${80+i*36}" y="${165-h}" width="22" height="${h}" rx="4" opacity="${.5+i*.07}"/>`).join('')+'</g><path d="M70 166h270" stroke="#2c4b5c" stroke-width="2"/>',
-wallet:'<rect x="110" y="60" width="180" height="110" rx="16" fill="#14324a" stroke="url(#pg)" stroke-width="3"/><rect x="230" y="95" width="70" height="40" rx="10" fill="#0c1c27" stroke="#79b6dc" stroke-width="2"/><circle cx="252" cy="115" r="7" fill="#7fd1bd"/><path d="M200 30l18 30-18 11-18-11zM182 64l18 11 18-11-18 25z" fill="#b6e4dd" opacity=".85"/>',
-food:'<circle cx="160" cy="105" r="50" fill="#14324a" stroke="url(#pg)" stroke-width="3"/><circle cx="160" cy="105" r="30" fill="none" stroke="#79b6dc" stroke-width="2"/><path d="M240 60v90M228 60v30a12 12 0 0 0 24 0V60M290 60c-14 10-14 40 0 50v40" fill="none" stroke="#b6e4dd" stroke-width="3"/>'};
-const thumb=k=>`<svg viewBox="0 0 400 200" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#79b6dc"/><stop offset="1" stop-color="#7fd1bd"/></linearGradient><radialGradient id="pr" cx=".8" cy=".1" r=".9"><stop offset="0" stop-color="#1c4660"/><stop offset="1" stop-color="#0c1c27"/></radialGradient></defs><rect width="400" height="200" fill="url(#pr)"/><circle cx="18" cy="16" r="4" fill="#7fd1bd"/><circle cx="32" cy="16" r="4" fill="#79b6dc"/><circle cx="46" cy="16" r="4" fill="#b6e4dd"/>${art[k]}</svg>`;
+ai:'<circle cx="200" cy="105" r="38" fill="none" stroke="url(#pg)" stroke-width="3"/><circle cx="200" cy="98" r="12" fill="none" stroke="#e6d3a3" stroke-width="3"/><path d="M178 128c6-10 14-14 22-14s16 4 22 14" fill="none" stroke="#e6d3a3" stroke-width="3"/><path d="M150 70h-14v-14M250 70h14v-14M150 140h-14v14M250 140h14v14" fill="none" stroke="#9ad7cf" stroke-width="3"/><rect x="290" y="70" width="70" height="10" rx="5" fill="#9ad7cf" opacity=".7"/><rect x="290" y="90" width="50" height="10" rx="5" fill="#aeb4f0" opacity=".5"/><rect x="290" y="110" width="60" height="10" rx="5" fill="#aeb4f0" opacity=".35"/>',
+erp:'<rect x="60" y="60" width="120" height="90" rx="10" fill="#161d2b"/><path d="M75 130l25-25 20 15 40-40" fill="none" stroke="url(#pg)" stroke-width="4"/><rect x="200" y="60" width="140" height="24" rx="6" fill="#161d2b"/><rect x="200" y="94" width="140" height="24" rx="6" fill="#161d2b"/><rect x="200" y="128" width="140" height="22" rx="6" fill="#161d2b"/><rect x="208" y="68" width="60" height="8" rx="4" fill="#9ad7cf"/><rect x="208" y="102" width="90" height="8" rx="4" fill="#aeb4f0"/><rect x="208" y="135" width="40" height="8" rx="4" fill="#e6d3a3"/>',
+stay:'<path d="M120 150V95l50-35 50 35v55z" fill="#161d2b" stroke="url(#pg)" stroke-width="3"/><rect x="155" y="115" width="30" height="35" rx="4" fill="#9ad7cf" opacity=".8"/><path d="M240 150V110l40-28 40 28v40z" fill="#141a27" stroke="#aeb4f0" stroke-width="2"/><rect x="268" y="122" width="24" height="28" rx="3" fill="#aeb4f0" opacity=".7"/><circle cx="330" cy="55" r="14" fill="#e6d3a3" opacity=".8"/>',
+app:'<rect x="140" y="40" width="70" height="125" rx="12" fill="#161d2b" stroke="url(#pg)" stroke-width="3"/><rect x="152" y="62" width="46" height="8" rx="4" fill="#9ad7cf"/><rect x="152" y="78" width="36" height="8" rx="4" fill="#aeb4f0"/><rect x="152" y="94" width="42" height="8" rx="4" fill="#e6d3a3" opacity=".7"/><path d="M262 70a22 22 0 0 1 44 0v22l8 12h-60l8-12z" fill="none" stroke="#9ad7cf" stroke-width="3"/><circle cx="284" cy="114" r="6" fill="#9ad7cf"/>',
+chart:'<g stroke="#aeb4f0" stroke-width="2">'+[0,1,2,3,4,5,6,7,8].map(i=>{const x=70+i*30,o=60+((i*37)%50),c=o+((i%2)?30:-22);return `<line x1="${x}" y1="${Math.min(o,c)-12}" x2="${x}" y2="${Math.max(o,c)+12}"/><rect x="${x-8}" y="${Math.min(o,c)}" width="16" height="${Math.abs(c-o)}" fill="${(i%2)?'#9ad7cf':'#161d2b'}"/>`}).join('')+'</g><path d="M60 150l60-30 60 10 60-40 60 15 40-30" fill="none" stroke="url(#pg)" stroke-width="3"/>',
+video:'<rect x="90" y="45" width="220" height="120" rx="12" fill="#161d2b" stroke="url(#pg)" stroke-width="3"/><path d="M185 80v50l42-25z" fill="#9ad7cf"/><rect x="90" y="172" width="220" height="6" rx="3" fill="#232a38"/><rect x="90" y="172" width="120" height="6" rx="3" fill="#aeb4f0"/>',
+bars:'<g fill="url(#pg)">'+[50,80,65,110,90,125,100].map((h,i)=>`<rect x="${80+i*36}" y="${165-h}" width="22" height="${h}" rx="4" opacity="${.5+i*.07}"/>`).join('')+'</g><path d="M70 166h270" stroke="#2b3344" stroke-width="2"/>',
+wallet:'<rect x="110" y="60" width="180" height="110" rx="16" fill="#161d2b" stroke="url(#pg)" stroke-width="3"/><rect x="230" y="95" width="70" height="40" rx="10" fill="#0b0f18" stroke="#aeb4f0" stroke-width="2"/><circle cx="252" cy="115" r="7" fill="#9ad7cf"/><path d="M200 30l18 30-18 11-18-11zM182 64l18 11 18-11-18 25z" fill="#e6d3a3" opacity=".85"/>',
+food:'<circle cx="160" cy="105" r="50" fill="#161d2b" stroke="url(#pg)" stroke-width="3"/><circle cx="160" cy="105" r="30" fill="none" stroke="#aeb4f0" stroke-width="2"/><path d="M240 60v90M228 60v30a12 12 0 0 0 24 0V60M290 60c-14 10-14 40 0 50v40" fill="none" stroke="#e6d3a3" stroke-width="3"/>'};
+const thumb=k=>`<svg viewBox="0 0 400 200" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#aeb4f0"/><stop offset="1" stop-color="#9ad7cf"/></linearGradient><radialGradient id="pr" cx=".8" cy=".1" r=".9"><stop offset="0" stop-color="#232c40"/><stop offset="1" stop-color="#0b0f18"/></radialGradient></defs><rect width="400" height="200" fill="url(#pr)"/><circle cx="18" cy="16" r="4" fill="#9ad7cf"/><circle cx="32" cy="16" r="4" fill="#aeb4f0"/><circle cx="46" cy="16" r="4" fill="#e6d3a3"/>${art[k]}</svg>`;
 const pcard=p=>`<article class="pc">${thumb(p.k)}<div class="b"><span class="by">By ${p.by}</span><h3>${p.n}</h3><p>${p.d}</p><div class="tg">${p.t.map(x=>`<span>${x}</span>`).join('')}</div><div class="ln">${p.l.map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]} ↗</a>`).join('')}${p.note?`<em>${p.note}</em>`:''}</div></div></article>`;
+
 $('#pj-home').innerHTML=PJ.slice(0,3).map(pcard).join('');
-const hs=PJ.map(p=>`<a href="#projects">${thumb(p.k)}<span>${p.n}</span><small>By ${p.by}</small></a>`).join('');$('#hsrow').innerHTML=hs+hs;$('#pj-all').innerHTML=PJ.map(pcard).join('');
+$('#pj-all').innerHTML=PJ.map(pcard).join('');
 
-/* ---------- split text ---------- */
-function split(el){const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=t;w.append(i);f.append(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR'){if(c.id==='scr'){const w=document.createElement('span');w.className='w';c.replaceWith(w);w.append(c)}else walk(c)}})};walk(el)}
+/* ================= split text ================= */
+function split(el){const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';w.style.overflow='hidden';w.style.verticalAlign='top';w.style.paddingBottom='.08em';const i=document.createElement('span');i.style.display='inline-block';i.textContent=t;w.append(i);f.append(w)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el)}
 $$('.split').forEach(split);
+$$('.wfill').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';w.textContent=t;f.append(w)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(el)});
 
-/* ---------- scramble words ---------- */
-const words=['websites','web apps','mobile apps','AI tools','dashboards'];let wi=0;const scr=$('#scr');const chars='!<>-_\\/[]{}=+*^?#01';
-function scramble(to){const from=scr.textContent,len=Math.max(from.length,to.length);let f=0;const q=[...Array(len)].map((_,i)=>({a:from[i]||'',b:to[i]||'',s:Math.floor(Math.random()*14),e:Math.floor(Math.random()*14)+14}));
-const tick=()=>{let out='',done=0;q.forEach(c=>{if(f>=c.e){done++;out+=c.b}else if(f>=c.s){out+=chars[Math.floor(Math.random()*chars.length)]}else out+=c.a});scr.textContent=out;if(done<q.length){f++;requestAnimationFrame(tick)}};tick()}
-if(!RM)setInterval(()=>{if(document.hidden)return;wi=(wi+1)%words.length;scramble(words[wi])},2600);
+/* ================= rotating word ================= */
+(()=>{const r=$('#rot');if(!r)return;const items=$$('span',r);let k=0;
+if(!hasG||RM){items.forEach((s,i)=>s.style.visibility=i?'hidden':'visible');return}
+gsap.set(items,{yPercent:110,autoAlpha:0});gsap.set(items[0],{yPercent:0,autoAlpha:1});
+setInterval(()=>{if(document.hidden)return;const a=items[k];k=(k+1)%items.length;const b=items[k];
+gsap.to(a,{yPercent:-110,autoAlpha:0,duration:.9,ease:'power3.inOut'});
+gsap.fromTo(b,{yPercent:110,autoAlpha:0},{yPercent:0,autoAlpha:1,duration:.9,ease:'power3.inOut'})},2600)})();
 
-/* ---------- smooth scroll ---------- */
+/* ================= smooth scroll ================= */
 let lenis=null;
-if(!RM&&typeof Lenis!=='undefined'){lenis=new Lenis({lerp:.09,smoothWheel:true});if(hasG){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}}
-const hdr=$('#hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>40),{passive:true});
-$('#menu').addEventListener('click',()=>{const o=hdr.classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
+if(!RM&&typeof Lenis!=='undefined'){lenis=new Lenis({lerp:.085,smoothWheel:true});
+ if(hasG){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}}
+const hdr=$('#hdr');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>30);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const setMenu=o=>{hdr.classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',o);document.body.classList.toggle('lock',o);if(lenis)o?lenis.stop():lenis.start()};
+$('#menu').addEventListener('click',()=>setMenu(!hdr.classList.contains('open')));
+$$('#nav a').forEach(a=>{a.innerHTML=`<span data-t="${a.textContent}">${a.textContent}</span>`;a.addEventListener('click',()=>setMenu(false))});
 
-/* ---------- cursor, magnetic, card spotlight ---------- */
+/* ================= interactions ================= */
 if(FINE&&!RM){
-$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>{b.style.transform='';})});
-document.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})}
-
-/* ---------- 3D cube ---------- */
-const S3={e:0,x:PORT?0:2.7,y:PORT?(innerWidth<600?2.35:1.9):0,s:PORT?(innerWidth<600?.42:.6):.82,ry:0};
-let gl=null;
-function initThree(){
-const cv=$('#gl');const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
-R.setPixelRatio(Math.min(devicePixelRatio||1,MOB?1.5:1.75));
-const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x0a1720,16,36);
-const cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,12);
-sc.add(new THREE.AmbientLight(0x9fc7d6,.5));
-const dl=new THREE.DirectionalLight(0xffffff,.75);dl.position.set(3,5,6);sc.add(dl);
-const p1=new THREE.PointLight(0x79b6dc,2.4,30);p1.position.set(-5,2,5);sc.add(p1);
-const p2=new THREE.PointLight(0x7fd1bd,2.4,30);p2.position.set(5,-2,5);sc.add(p2);
-const root=new THREE.Group();sc.add(root);
-const geo=new THREE.BoxGeometry(.9,.9,.9),eg=new THREE.EdgesGeometry(geo);
-const cA=new THREE.Color(0x79b6dc),cB=new THREE.Color(0x7fd1bd);
-const rnd=(a,b)=>a+Math.random()*(b-a);const pcs=[];
-for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
-const m=new THREE.Mesh(geo,new THREE.MeshPhysicalMaterial({color:0x0f2738,metalness:.6,roughness:.26,clearcoat:1,clearcoatRoughness:.12,transparent:true}));
-const col=cA.clone().lerp(cB,((y+1)/2)*.65+((x+1)/2)*.35);
-m.add(new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:col})));
-const h=new THREE.Vector3(x,y,z);
-m.userData={h,q:new THREE.Quaternion(),d:h.clone().add(new THREE.Vector3(rnd(-.6,.6),rnd(-.6,.6),rnd(-.6,.6))).normalize().multiply(new THREE.Vector3(1.3,1,.3)),sp:new THREE.Vector3(rnd(-2,2),rnd(-2,2),rnd(-2,2))};
-root.add(m);pcs.push(m)}
-const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.55,1),new THREE.MeshBasicMaterial({color:0x7fd1bd,wireframe:true,transparent:true,opacity:.8}));root.add(core);
-/* DNA helix */
-const dna=new THREE.Group();const HN=MOB?70:120,hp=[],hc=[],rp=[];const len=26,rad=1.4,turns=4.5;
-for(let k=0;k<2;k++)for(let i=0;i<HN;i++){const t=i/(HN-1),a=t*turns*Math.PI*2+k*Math.PI;hp.push(-len/2+t*len,Math.cos(a)*rad,Math.sin(a)*rad);const c=(k?cB:cA);hc.push(c.r,c.g,c.b);if(k===0&&i%4===0){const a2=a+Math.PI;rp.push(-len/2+t*len,Math.cos(a)*rad,Math.sin(a)*rad,-len/2+t*len,Math.cos(a2)*rad,Math.sin(a2)*rad)}}
-const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(hp,3));hg.setAttribute('color',new THREE.Float32BufferAttribute(hc,3));
-dna.add(new THREE.Points(hg,new THREE.PointsMaterial({size:.12,vertexColors:true,transparent:true,opacity:.9,depthWrite:false})));
-const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(rp,3));
-dna.add(new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0x79b6dc,transparent:true,opacity:.35})));
-dna.position.set(0,-1.2,-6);dna.rotation.z=-.18;sc.add(dna);
-/* moving network */
-const NN=MOB?34:64,np=new Float32Array(NN*3),nv=[];for(let i=0;i<NN;i++){np[i*3]=rnd(-13,13);np[i*3+1]=rnd(-7,7);np[i*3+2]=rnd(-11,-4);nv.push(rnd(-.012,.012),rnd(-.01,.01),rnd(-.006,.006))}
-const ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.BufferAttribute(np,3));
-const pts=new THREE.Points(ng,new THREE.PointsMaterial({color:0xb6e4dd,size:.09,transparent:true,opacity:.8,depthWrite:false}));sc.add(pts);
-const MAXL=NN*6,lp=new Float32Array(MAXL*6),lc=new Float32Array(MAXL*6),lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(lp,3));lg.setAttribute('color',new THREE.BufferAttribute(lc,3));
-const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.8,depthWrite:false}));sc.add(lines);
-const bgc=new THREE.Color(0x0a1720),lcol=new THREE.Color(0x7fd1bd),tc=new THREE.Color();
-function net(){let n=0;for(let i=0;i<NN;i++){for(let k=0;k<3;k++){np[i*3+k]+=nv[i*3+k]}if(Math.abs(np[i*3])>13)nv[i*3]*=-1;if(Math.abs(np[i*3+1])>7)nv[i*3+1]*=-1;if(np[i*3+2]>-4||np[i*3+2]<-11)nv[i*3+2]*=-1}
-for(let i=0;i<NN&&n<MAXL;i++)for(let j=i+1;j<NN&&n<MAXL;j++){const dx=np[i*3]-np[j*3],dy=np[i*3+1]-np[j*3+1],dz=np[i*3+2]-np[j*3+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz);if(d<3.4){tc.copy(bgc).lerp(lcol,1-d/3.4);lp.set([np[i*3],np[i*3+1],np[i*3+2],np[j*3],np[j*3+1],np[j*3+2]],n*6);lc.set([tc.r,tc.g,tc.b,tc.r,tc.g,tc.b],n*6);n++}}
-lg.setDrawRange(0,n*2);lg.attributes.position.needsUpdate=true;lg.attributes.color.needsUpdate=true;ng.attributes.position.needsUpdate=true}
-net();
-const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
-const ms={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{ms.tx=e.clientX/innerWidth-.5;ms.ty=e.clientY/innerHeight-.5});
-/* layer twist like a puzzle cube */
-let busy=false;const axes={x:new THREE.Vector3(1,0,0),y:new THREE.Vector3(0,1,0),z:new THREE.Vector3(0,0,1)};
-function twist(){if(busy||S3.e>.03||document.hidden||!hasG)return;busy=true;const ax=['x','y','z'][Math.floor(Math.random()*3)],k=Math.floor(Math.random()*3)-1,dir=Math.random()<.5?1:-1,av=axes[ax];
-const sel=pcs.filter(p=>Math.round(p.userData.h[ax])===k),o={a:0};
-gsap.to(o,{a:dir*Math.PI/2,duration:.9,ease:'power3.inOut',onUpdate:()=>sel.forEach(p=>{p.userData.hT=p.userData.h.clone().applyAxisAngle(av,o.a);p.userData.qT=new THREE.Quaternion().setFromAxisAngle(av,o.a).multiply(p.userData.q)}),
-onComplete:()=>{sel.forEach(p=>{const u=p.userData;u.h.copy(u.hT).round();u.q.copy(u.qT);delete u.hT;delete u.qT});busy=false}})}
-if(!RM)setInterval(twist,2600);
-const eu=new THREE.Euler(),qe=new THREE.Quaternion(),tmp=new THREE.Vector3();let t0=performance.now(),run=true;
-function frame(now){const t=(now-t0)/1000;ms.x+=(ms.tx-ms.x)*.05;ms.y+=(ms.ty-ms.y)*.05;const e=S3.e;
-for(const p of pcs){const u=p.userData,h=u.hT||u.h,q=u.qT||u.q;tmp.copy(h).multiplyScalar(1+e*1.6).addScaledVector(u.d,e*2.2);p.position.copy(tmp);p.material.opacity=1-e*.5;p.children[0].material.opacity=1;eu.set(u.sp.x*e,u.sp.y*e,u.sp.z*e);qe.setFromEuler(eu);p.quaternion.copy(q).premultiply(qe)}
-core.scale.setScalar(.001+e*1.5);core.rotation.set(t*.6,t*.8,0);
-root.position.set(S3.x+ms.x*.4,S3.y-ms.y*.3+Math.sin(t*.8)*.08,0);root.scale.setScalar(S3.s);
-root.rotation.set(.5+ms.y*.5,t*(RM?0:.18)+S3.ry+ms.x*.7,0);
-if(!RM)net();dna.rotation.x=t*.35;dna.position.x=Math.sin(t*.15)*1.5;pts.rotation.y=lines.rotation.y=scrollY*.00015;
-p1.position.x=-5+ms.x*6;p2.position.y=-2-ms.y*6;
-R.render(sc,cam);if(run&&!RM)requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)run=false;else if(!run){run=true;requestAnimationFrame(frame)}});
-return{redraw:()=>{if(RM)requestAnimationFrame(frame)}}}
-if(typeof THREE!=='undefined'){try{gl=initThree()}catch(err){console.warn('3D off',err);$('#gl').style.display='none'}}else $('#gl').style.display='none';
-
-/* ---------- scroll animations ---------- */
-function homeFX(){if(!hasG||RM)return;
-gsap.timeline({scrollTrigger:{trigger:'#p-home',start:'top top',end:'bottom bottom',scrub:1.2,onUpdate:()=>gl&&gl.redraw()}})
-.to(S3,{x:0,y:0,e:1,ry:Math.PI,s:MOB?.8:1.1,duration:1})
-.to(S3,{e:.2,x:PORT?0:-3,ry:Math.PI*1.6,s:MOB?.6:.85,duration:1})
-.to(S3,{e:.35,x:PORT?0:3.6,ry:Math.PI*2.3,s:.8,duration:1.4})
-.to(S3,{e:0,x:0,y:PORT?0:.4,ry:Math.PI*3,s:MOB?.6:.8,duration:1});
-$$('#p-home .split').forEach((el,i)=>{if(el.closest('.hero'))return;gsap.from(el.querySelectorAll('.w>span'),{yPercent:115,rotate:4,duration:1,ease:'power4.out',stagger:.035,scrollTrigger:{trigger:el,start:'top 88%'}})});
-$$('#p-home .fade').forEach(el=>{if(el.closest('.hero'))return;gsap.from(el,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}})});
-['#svc-home>.card','#pj-home>.pc','#hzrow>.tp','.why>div','.proc .st','#faq details','.stats>div'].forEach(q=>{gsap.set(q,{y:60,opacity:0});ScrollTrigger.batch(q,{start:'top 90%',onEnter:b=>gsap.to(b,{y:0,opacity:1,duration:1,ease:'power3.out',stagger:.1,overwrite:true})})});
-$$('.stats b').forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'',o={v:0};ScrollTrigger.create({trigger:b,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:1.8,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v)+s})})});
-gsap.to('#pline',{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#proc',start:'top 70%',end:'bottom 60%',scrub:true}});
-const m1=gsap.to('#mq1',{xPercent:-50,repeat:-1,duration:38,ease:'none'}),m2=gsap.fromTo('#mq2',{xPercent:-50},{xPercent:0,repeat:-1,duration:44,ease:'none'});
-ScrollTrigger.create({onUpdate:s=>{const v=Math.min(Math.abs(s.getVelocity())/400,5);gsap.to([m1,m2],{timeScale:1+v,duration:.3,overwrite:true});gsap.to([m1,m2],{timeScale:1,duration:1.2,delay:.3})}});
-gsap.to('.hero .copy',{y:-120,opacity:.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-gsap.from('.cta h2 .w>span',{yPercent:115,stagger:.04,duration:1,ease:'power4.out',scrollTrigger:{trigger:'.cta',start:'top 75%'}});
+ const magnet=b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})};
+ $$('.mag').forEach(magnet);
+ document.addEventListener('pointermove',e=>{const c=e.target.closest('.card,.sc,.pc');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+  if(c.classList.contains('pc')){const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*6}deg) rotateY(${x*8}deg) translateY(-4px)`}});
+ document.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.pc');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
 }
-function heroIn(){if(!hasG||RM){$('#intro').remove();return}
-const h=$$('.hero .split .w>span');gsap.set(h,{yPercent:115});gsap.set('.hero .fade,.hero .kick,.hero .meta',{opacity:0,y:30});
-gsap.timeline({delay:.1}).from('#intro div',{opacity:0,y:20,scale:.9,duration:.6,ease:'power3.out'}).to('#intro div',{opacity:0,y:-20,duration:.35,delay:.25}).to('#intro',{yPercent:-100,duration:.8,ease:'power4.inOut'}).add(()=>{const i=$('#intro');if(i)i.remove()})
-.to(h,{yPercent:0,duration:1.1,ease:'power4.out',stagger:.05},'-=.45').to('.hero .kick,.hero .fade,.hero .meta',{opacity:1,y:0,duration:.9,stagger:.1,ease:'power3.out'},'-=.8')
-.from(S3,{s:.01,ry:-Math.PI,duration:1.6,ease:'expo.out'},'<-.6');
-setTimeout(()=>{const i=$('#intro');if(i){i.remove();gsap.set(h,{yPercent:0});gsap.set('.hero .fade,.hero .kick,.hero .meta',{opacity:1,y:0})}},3200)}
 
-/* ---------- pages ---------- */
-const pages=['home','projects','services','programs','how','about','apply','verify','contact','terms','refund','privacy'];let first=true;
-function apply(p){$$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));document.body.classList.toggle('home',p==='home');hdr.classList.remove('open');
-if(lenis)lenis.scrollTo(0,{immediate:true,force:true});window.scrollTo(0,0);if(hasG){ScrollTrigger.refresh();if(p!=='home'&&!RM)gsap.from(`#p-${p} .band .wrap>*`,{y:40,opacity:0,duration:.9,stagger:.07,ease:'power3.out',delay:.1})}}
-function show(){const h=location.hash.slice(1),p=pages.includes(h)?h:'home';if(first||RM||!hasG){first=false;apply(p);return}
-gsap.killTweensOf('#wipe');gsap.timeline({onComplete:()=>gsap.set('#wipe',{visibility:'hidden',y:0,yPercent:100})}).set('#wipe',{visibility:'visible',y:0,yPercent:100}).to('#wipe',{yPercent:0,duration:.4,ease:'power3.in'}).add(()=>{try{apply(p)}catch(err){console.warn(err)}}).to('#wipe',{yPercent:-100,duration:.55,ease:'power3.out'})}
+/* ================= WebGL particles ================= */
+const GL=(()=>{
+ if(typeof THREE==='undefined')return null;
+ const cv=$('#gl');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'high-performance'})}catch(e){return null}
+ if(!R.getContext())return null;
+ const DPR=Math.min(devicePixelRatio||1,1.75);R.setPixelRatio(DPR);R.setClearColor(0x000000,0);
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,100);cam.position.set(0,0,9);
+ const N=MOB()?7000:16000;
+ const rnd=()=>Math.random(),gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+ const rotX=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return[p[0],p[1]*c-p[2]*s,p[1]*s+p[2]*c]},rotY=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return[p[0]*c+p[2]*s,p[1],-p[0]*s+p[2]*c]};
+ const fill=fn=>{const a=new Float32Array(N*3);for(let i=0;i<N;i++){const p=fn(i);a[i*3]=p[0];a[i*3+1]=p[1];a[i*3+2]=p[2]}return a};
+ // 0 sphere
+ const golden=Math.PI*(3-Math.sqrt(5));
+ const S0=fill(i=>{if(rnd()<.78){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),t=golden*i;return[Math.cos(t)*r*2.25,y*2.25,Math.sin(t)*r*2.25]}const u=rnd()*2-1,t=rnd()*6.283,rr=Math.cbrt(rnd())*1.6,q=Math.sqrt(1-u*u);return[q*Math.cos(t)*rr,u*rr,q*Math.sin(t)*rr]});
+ // 1 cube (logo-like, isometric)
+ const S1=fill(()=>{const h=1.35;let p;if(rnd()<.45){const ax=Math.floor(rnd()*3),s1=rnd()<.5?-h:h,s2=rnd()<.5?-h:h,t=(rnd()*2-1)*h;p=ax===0?[t,s1,s2]:ax===1?[s1,t,s2]:[s1,s2,t]}else{const f=Math.floor(rnd()*6),a=(rnd()*2-1)*h,b=(rnd()*2-1)*h,s=f%2?h:-h;p=f<2?[s,a,b]:f<4?[a,s,b]:[a,b,s];const k=.55+rnd()*.45;p=p.map(v=>v*(rnd()<.25?k:1))}p=rotY(p,Math.PI/4);p=rotX(p,.6155);return p});
+ // 2 code brackets text
+ const S2=(()=>{const c=document.createElement('canvas');c.width=640;c.height=300;const x=c.getContext('2d');x.fillStyle='#fff';x.font='700 230px "JetBrains Mono", ui-monospace, monospace';x.textAlign='center';x.textBaseline='middle';x.fillText('</>',320,160);const d=x.getImageData(0,0,640,300).data,pts=[];for(let y=0;y<300;y+=2)for(let xx=0;xx<640;xx+=2)if(d[(y*640+xx)*4+3]>128)pts.push([(xx-320)/640*6.2,-(y-150)/640*6.2]);if(!pts.length)pts.push([0,0]);return fill(()=>{const p=pts[(rnd()*pts.length)|0];return[p[0]+(rnd()-.5)*.03,p[1]+(rnd()-.5)*.03,(rnd()-.5)*.5]})})();
+ // 3 torus knot
+ const S3=fill(()=>{const t=rnd()*Math.PI*2,p=2,q=3,r=Math.cos(q*t)+2.1;const c=[r*Math.cos(p*t)*.78,r*Math.sin(p*t)*.78,-Math.sin(q*t)*.78];const o=Math.sqrt(rnd())*.32,a=rnd()*6.283,b=Math.acos(rnd()*2-1);return[c[0]+o*Math.sin(b)*Math.cos(a),c[1]+o*Math.sin(b)*Math.sin(a),c[2]+o*Math.cos(b)]});
+ // 4 wave terrain
+ const S4=fill(()=>{const x=(rnd()*2-1)*4.8,z=(rnd()*2-1)*3.2;let p=[x,.32*Math.sin(x*1.3)*Math.cos(z*1.5)-.2,z];p=rotX(p,.62);p=rotY(p,-.35);return p});
+ // 5 orbit rings + core
+ const S5=fill(i=>{if(rnd()<.22){const u=rnd()*2-1,t=rnd()*6.283,rr=Math.cbrt(rnd())*.55,q=Math.sqrt(1-u*u);return[q*Math.cos(t)*rr,u*rr,q*Math.sin(t)*rr]}const k=i%3,t=rnd()*6.283,R0=2.4+(rnd()-.5)*.14;let p=[Math.cos(t)*R0,(rnd()-.5)*.08,Math.sin(t)*R0];p=rotX(p,[1.2,.4,-.75][k]);p=rotY(p,[0,1.1,-1.0][k]);return p});
+ // 6 galaxy
+ const S6=fill(i=>{const r=Math.pow(rnd(),1.6)*5,arm=i%3,a=arm*2.094+r*1.05+gauss()*.28/(1+r*.4);let p=[Math.cos(a)*r,gauss()*.16*(1.2-r/5),Math.sin(a)*r];p=rotX(p,-.42);return p});
+ const rndA=fill(()=>[rnd(),rnd(),rnd()]);
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.BufferAttribute(S0,3));
+ [S1,S2,S3,S4,S5,S6].forEach((s,i)=>geo.setAttribute('s'+(i+1),new THREE.BufferAttribute(s,3)));
+ geo.setAttribute('aRnd',new THREE.BufferAttribute(rndA,3));
+ geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(),20);
+ const U={uTime:{value:0},uWa:{value:new THREE.Vector4(0,0,0,0)},uWb:{value:new THREE.Vector3(0,0,1)},uMouse:{value:new THREE.Vector2(99,99)},uSize:{value:MOB()?20:24},uPix:{value:DPR},uAlpha:{value:0},uVel:{value:0},uScat:{value:0}};
+ const mat=new THREE.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+ vertexShader:`
+ attribute vec3 s1;attribute vec3 s2;attribute vec3 s3;attribute vec3 s4;attribute vec3 s5;attribute vec3 s6;attribute vec3 aRnd;
+ uniform float uTime,uSize,uPix,uVel,uScat;uniform vec4 uWa;uniform vec3 uWb;uniform vec2 uMouse;
+ varying vec3 vCol;varying float vA;
+ void main(){
+  float sw=max(dot(uWa,vec4(1.))+dot(uWb,vec3(1.)),1e-3);
+  vec3 p=(position*uWa.x+s1*uWa.y+s2*uWa.z+s3*uWa.w+s4*uWb.x+s5*uWb.y+s6*uWb.z)/sw;
+  float mx=max(max(max(uWa.x,uWa.y),max(uWa.z,uWa.w)),max(max(uWb.x,uWb.y),uWb.z))/sw;
+  float sc=clamp(1.-mx+uScat,0.,1.5);
+  vec3 dir=aRnd*2.-1.;
+  p+=dir*sc*2.6*(.4+aRnd.x);
+  float t=uTime;
+  p+=vec3(sin(t*.55+aRnd.x*6.28+p.y*1.4),cos(t*.47+aRnd.y*6.28+p.z*1.2),sin(t*.61+aRnd.z*6.28+p.x*1.3))*(.03+uVel*.25);
+  p+=normalize(p+1e-4)*(uWa.x/sw)*sin(t*1.1+p.y*2.6+aRnd.x*2.)*.07;
+  p.y+=(uWb.x/sw)*sin(t*1.2+s4.x*1.3+s4.z*1.1)*.2;
+  vec4 mv=modelViewMatrix*vec4(p,1.);
+  vec2 d=mv.xy-uMouse;float dl=length(d);
+  mv.xy+=normalize(d+1e-4)*smoothstep(1.4,0.,dl)*.55;
+  gl_Position=projectionMatrix*mv;
+  gl_PointSize=uSize*(.45+aRnd.y*1.1)*uPix/-mv.z;
+  vec3 gold=vec3(.902,.827,.639),aqua=vec3(.604,.843,.812),lav=vec3(.682,.706,.941);
+  vCol=mix(gold,aqua,smoothstep(-2.6,2.6,p.x*.8+p.y*.6));
+  vCol=mix(vCol,lav,step(.88,aRnd.z)*.85);
+  vA=(.5+.5*sin(t*1.8+aRnd.z*40.))*(.55+.45*smoothstep(-6.,3.,mv.z+9.));
+ }`,
+ fragmentShader:`
+ uniform float uAlpha;varying vec3 vCol;varying float vA;
+ void main(){vec2 c=gl_PointCoord-.5;float d=length(c);float a=smoothstep(.5,.05,d);a*=a;
+  gl_FragColor=vec4(vCol*(1.+.6*smoothstep(.15,0.,d)),a*vA*uAlpha);}`});
+ const pts=new THREE.Points(geo,mat);const grp=new THREE.Group();grp.add(pts);scene.add(grp);
+ const W=[0,0,0,0,0,0,1];let cur=6,wt=null,lock=false;
+ const st={x:0,y:0,s:1,a:0};
+ const place=k=>{const m=MOB();const D={0:[2.7,0,1],1:[3.7,0,.8],2:[2.9,.1,.85],3:[-3.1,0,.85],4:[0,-.6,1],5:[3,0,.85],6:[0,0,1.1]};let v=D[k]||[0,0,1];if(m)v=[0,k===0?1.55:.4,v[2]*.62];return v};
+ const pageAlpha=()=>document.body.dataset.page==='home'?.95:.5;
+ function morph(k,dur){if(k==null)return;const tgt=W.map((_,i)=>i===k?1:0);cur=k;const v=place(k);
+  if(!hasG||RM){W.splice(0,7,...tgt);st.x=v[0];st.y=v[1];st.s=v[2];return}
+  if(wt)wt.kill();const o={t:0},from=W.slice();wt=gsap.to(o,{t:1,duration:dur||1.9,ease:'power3.inOut',onUpdate:()=>{for(let i=0;i<7;i++)W[i]=from[i]+(tgt[i]-from[i])*o.t}});
+  gsap.to(st,{x:v[0],y:v[1],s:v[2],duration:(dur||1.9)*1.05,ease:'power3.inOut',overwrite:true})}
+ const mouse={x:99,y:99,tx:99,ty:99};
+ addEventListener('pointermove',e=>{const hh=Math.tan(22.5*Math.PI/180)*9,ww=hh*innerWidth/innerHeight;mouse.tx=(e.clientX/innerWidth*2-1)*ww;mouse.ty=-(e.clientY/innerHeight*2-1)*hh},{passive:true});
+ addEventListener('pointerleave',()=>{mouse.tx=99;mouse.ty=99});
+ function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ size();addEventListener('resize',()=>{size();morph(cur,.8)});
+ let last=performance.now(),vel=0,run=true,spin=0;
+ document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run){last=performance.now();requestAnimationFrame(loop)}});
+ function loop(now){if(!run)return;const dt=Math.min((now-last)/1000,.05);last=now;
+  U.uTime.value+=RM?0:dt;
+  const lv=lenis?Math.min(Math.abs(lenis.velocity||0)/40,1):0;vel+=(lv-vel)*.08;U.uVel.value=vel;
+  mouse.x+=(mouse.tx-mouse.x)*.08;mouse.y+=(mouse.ty-mouse.y)*.08;
+  // mouse is in view space; shift by group offset so repulsion follows the cursor
+  U.uMouse.value.set(mouse.x,mouse.y);
+  U.uWa.value.set(W[0],W[1],W[2],W[3]);U.uWb.value.set(W[4],W[5],W[6]);
+  st.a+=((pageAlpha())-st.a)*.04;U.uAlpha.value=st.a*introA.v;
+  grp.position.set(st.x,st.y,0);grp.scale.setScalar(st.s);
+  if(!RM){spin+=dt*(.09+vel*.9);const osc=cur===1||cur===2||cur===4;const tg=osc?Math.sin(U.uTime.value*.3)*.42+(cur===1?.0:0):spin;const df=Math.atan2(Math.sin(tg-pts.rotation.y),Math.cos(tg-pts.rotation.y));pts.rotation.y+=df*(osc?.035:.08);const tx=mouse.tx>50?0:mouse.ty*.04,ty=mouse.tx>50?0:mouse.tx*.03;grp.rotation.x+=(tx-grp.rotation.x)*.05;grp.rotation.z+=(-ty*.3-grp.rotation.z)*.05}
+  R.render(scene,cam);requestAnimationFrame(loop)}
+ const introA={v:0};
+ requestAnimationFrame(loop);
+ return{morph,introA,U,get cur(){return cur},get lock(){return lock},set lock(v){lock=v}};
+})();
 
-addEventListener('hashchange',show);show();
-homeFX();heroIn();
-if(location.hash&&location.hash!=='#home'&&$('#intro'))$('#intro').remove();
+/* ================= router + page animations ================= */
+const pages=['home','projects','services','programs','how','about','apply','verify','contact','terms','refund','privacy'];
+const titles={home:'Home',projects:'Projects',services:'Services',programs:'Internships',how:'How it works',about:'About',apply:'Apply',verify:'Verify certificate',contact:'Contact',terms:'Terms',refund:'Refund policy',privacy:'Privacy'};
+let pageST=[],first=true,clickXY=null,curPage=null;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)clickXY=[e.clientX,e.clientY]},true);
+
+let zoneList=[],zq=false;
+function pickZone(){if(!GL||!zoneList.length||GL.lock)return;const mid=innerHeight*.5;let best=null,bd=1e9;zoneList.forEach(z=>{const r=z.getBoundingClientRect();const d=(r.top<=mid&&r.bottom>=mid)?0:Math.min(Math.abs(r.top-mid),Math.abs(r.bottom-mid));if(d<bd){bd=d;best=z}});if(best&&+best.dataset.shape!==GL.cur)GL.morph(+best.dataset.shape)}
+addEventListener('scroll',()=>{if(zq)return;zq=true;requestAnimationFrame(()=>{zq=false;pickZone()})},{passive:true});
+function killST(){zoneList=[];pageST.forEach(s=>s.kill&&s.kill());pageST=[]}
+function addST(cfg){const s=ScrollTrigger.create(cfg);pageST.push(s);return s}
+
+function animatePage(sec,intro){
+ if(!hasG||RM){$$('.rv',sec).forEach(e=>{e.style.opacity=1;e.style.transform='none'});$$('.wfill .w',sec).forEach(w=>w.style.opacity=1);return}
+ killST();
+ // headline lines
+ const hl=$$('.hl .line-mask>span',sec);
+ if(hl.length&&!intro)gsap.fromTo(hl,{yPercent:110},{yPercent:0,duration:1.25,ease:'expo.out',stagger:.08,delay:.15});
+ // split headings
+ $$('.split',sec).forEach(h=>{const w=$$('.w>span',h);gsap.set(w,{yPercent:110});pageST.push(gsap.to(w,{yPercent:0,duration:1.1,ease:'expo.out',stagger:.035,scrollTrigger:{trigger:h,start:'top 88%',once:true}}).scrollTrigger)});
+ // generic reveals
+ $$('.rv',sec).forEach(el=>{if(intro&&el.closest('.hero'))return;gsap.set(el,{opacity:0,y:40});pageST.push(gsap.to(el,{opacity:1,y:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}}).scrollTrigger)});
+ // batch items
+ const items=$$('.pc,.card,.tr,.why>div,.faq details,.steps>div,.plan>div,.dur span,.af fieldset',sec).filter(e=>!e.closest('.sc'));
+ gsap.set(items,{opacity:0,y:50});
+ pageST.push(...ScrollTrigger.batch(items,{start:'top 94%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1,ease:'power3.out',stagger:.08})}));
+ // statement word fill
+ $$('.wfill',sec).forEach(p=>{const w=$$('.w',p);pageST.push(gsap.to(w,{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:p,start:'top 80%',end:'bottom 45%',scrub:true}}).scrollTrigger)});
+ // services stack
+ const cards=$$('.sc',sec);cards.forEach((c,i)=>{if(i===cards.length-1)return;pageST.push(gsap.to(c,{scale:.93,filter:'brightness(0.4)',ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top 20%',scrub:true}}).scrollTrigger)});
+ // facts counters
+ $$('#facts b',sec).forEach(b=>{const n=+b.dataset.n,s=b.dataset.s||'',o={v:0};addST({trigger:b,start:'top 90%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:1.8,ease:'power2.out',onUpdate:()=>b.textContent=Math.round(o.v)+s})})});
+ // process path
+ const pp=$('#ppath',sec);if(pp){const proc=$('#proc',sec);pageST.push(gsap.to(pp,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:proc,start:'top 70%',end:'bottom 60%',scrub:true}}).scrollTrigger);
+  $$('.st',proc).forEach(s=>addST({trigger:s,start:'top 65%',onEnter:()=>s.classList.add('lit'),onLeaveBack:()=>s.classList.remove('lit')}))}
+ // marquee skew with scroll velocity
+ const mq=$('.mq-in',sec);if(mq&&lenis){const sk=gsap.quickTo(mq,'skewX',{duration:.5,ease:'power3'});addST({trigger:mq,start:'top bottom',end:'bottom top',onUpdate:()=>sk(Math.max(-8,Math.min(8,(lenis.velocity||0)*-.25)))})}
+ // particle shapes per section
+ if(GL){const zones=$$('[data-shape]',sec).filter(z=>z!==sec);
+  if(!zones.length){GL.morph(+sec.dataset.shape,first?0:1.6)}
+  else{zoneList=zones;pickZone()}}
+ ScrollTrigger.refresh();
 }
+
+function apply(p){const sec=$('#p-'+p);
+ $$('.page').forEach(s=>s.classList.toggle('on',s===sec));
+ $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+p));
+ document.body.dataset.page=p;document.title=p==='home'?'SarthiiTECH Solutions':titles[p]+' · SarthiiTECH Solutions';
+ if(lenis)lenis.scrollTo(0,{immediate:true,force:true});else scrollTo(0,0);
+ curPage=p;return sec}
+
+function route(intro){const h=location.hash.slice(1),p=pages.includes(h)?h:'home';
+ if(p===curPage)return;
+ if(first||RM||!hasG){const sec=apply(p);animatePage(sec,intro);if(GL&&first){const z=$('[data-shape]',sec);GL.morph(z&&z!==sec?+z.dataset.shape:+sec.dataset.shape||0,0)}first=false;return}
+ const v=$('#veil'),[cx,cy]=clickXY||[innerWidth/2,innerHeight/2];clickXY=null;
+ const at=`at ${cx}px ${cy}px`;$('#veilt').textContent=titles[p];
+ gsap.killTweensOf(v);
+ gsap.timeline()
+  .set(v,{visibility:'visible',clipPath:`circle(0% ${at})`})
+  .to(v,{clipPath:`circle(150% ${at})`,duration:.75,ease:'power3.inOut'})
+  .add(()=>{const sec=apply(p);animatePage(sec,false)})
+  .to(v,{clipPath:'circle(0% at 50% 50%)',duration:.8,ease:'power3.inOut',delay:.05})
+  .set(v,{visibility:'hidden'});
+}
+addEventListener('hashchange',()=>route(false));
+
+/* ================= preloader / intro ================= */
+function intro(){
+ const pre=$('#pre'),num=$('#pnum'),bar=$('#pbar');
+ route(true);
+ if(!hasG||RM){pre.remove();if(GL)GL.introA.v=1;return}
+ const sec=$('.page.on');const isHome=sec&&sec.id==='p-home';
+ if(GL&&isHome){GL.lock=true;GL.morph(6,0)}
+ const o={v:0};const ready=Promise.race([Promise.all([document.fonts?document.fonts.ready:0,new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r))]),new Promise(r=>setTimeout(r,3500))]);
+ const tl=gsap.timeline({paused:true});
+ tl.to(o,{v:100,duration:1.5,ease:'power2.inOut',onUpdate:()=>{num.textContent=Math.round(o.v);bar.style.transform=`scaleX(${o.v/100})`}})
+  .to('#pre .in',{y:-30,opacity:0,duration:.6,ease:'power3.in'})
+  .to(pre,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'expo.inOut'},'-=.1')
+  .add(()=>{pre.remove();if(GL){gsap.to(GL.introA,{v:1,duration:2.2,ease:'power2.out'});if(isHome){GL.U.uScat.value=1.2;gsap.to(GL.U.uScat,{value:0,duration:2.6,ease:'expo.out'});GL.morph(0,2.6);setTimeout(()=>{GL.lock=false;pickZone()},2700)}}},'-=.6')
+  .fromTo($$('.hl .line-mask>span',sec),{yPercent:110},{yPercent:0,duration:1.4,ease:'expo.out',stagger:.09},'-=.55')
+  .fromTo($$('.hero .rv,.ph .rv',sec),{opacity:0,y:40},{opacity:1,y:0,duration:1.1,ease:'power3.out',stagger:.12},'-=1')
+  .fromTo('#hdr .wrap>*,.draft',{opacity:0,y:-20},{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.06},'-=1.2');
+ ready.then(()=>tl.play());
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',intro);else intro();
+})();
 </script>
+
 </body>
 </html>
