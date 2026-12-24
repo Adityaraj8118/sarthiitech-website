@@ -1,6 +1,7 @@
 # Changelog
 
 ## v5, 24 Dec 2026 (live)
+- 25 Dec fix: site felt stuck while scrolling. Removed smooth-scroll library (native scroll now), sticky stacked service cards replaced by a 3-column grid (cards no longer turn dark), removed blur effects over the animated background, static grain, fewer particles (9,000; 4,500 on phones) with automatic lower quality on slow devices.
 - New design built from scratch. v4 is kept in `previous-version/v4-2026-12-24/`.
 - Calm dark theme (ink, soft gold, aqua, lavender) with Instrument Serif, Manrope and JetBrains Mono.
 - WebGL particle field (16,000 particles, 7,000 on phones) that morphs into a different shape for each section: sphere, cube, code brackets, knot, wave terrain, orbit rings and galaxy. Particles move away from the mouse.
