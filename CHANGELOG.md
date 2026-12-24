@@ -1,7 +1,7 @@
 # Changelog
 
 ## v5, 24 Dec 2026 (live)
-- 25 Dec: visitor counter (Flag Counter, flags by country + total pageviews) at the bottom of the footer, in the site's dark colours. Privacy Notice explains that Flag Counter receives the visitor's IP to count visits.
+- 25 Dec: visit counter (Flag Counter: pageviews total counts every visit incl. repeats; flag numbers count different visitors per country) at the bottom of the footer, in the site's dark colours. Privacy Notice explains that Flag Counter receives the visitor's IP to count visits.
 - 25 Dec: the 24 Dec look is back (Aditya preferred it). Only change: a service card now stays fully bright until the next card actually covers it (before, cards went dark while still in view).
 - New design built from scratch. v4 is kept in `previous-version/v4-2026-12-24/`.
 - Calm dark theme (ink, soft gold, aqua, lavender) with Instrument Serif, Manrope and JetBrains Mono.
