@@ -2,7 +2,7 @@
 
 Company website for SarthiiTECH Solutions, an IT company that builds websites, web and mobile apps, and data and AI solutions, and runs a virtual, project-based internship program.
 
-- **Live site:** https://adityaraj8118.github.io/sarthiitech-website/
+- **Live site:** https://sarthiitech.co.in/
 - **Email:** sarthiitech@gmail.com
 - **LinkedIn:** https://www.linkedin.com/company/104817126/
 
