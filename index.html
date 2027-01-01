@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SarthiiTECH Solutions</title>
 <meta name="description" content="SarthiiTECH Solutions: websites, web and mobile apps, data and AI solutions, and a virtual project-based internship program with mentor code review.">
+<link rel="canonical" href="https://sarthiitech.co.in/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sarthiitech.co.in/">
+<meta property="og:title" content="SarthiiTECH Solutions">
+<meta property="og:site_name" content="SarthiiTECH Solutions">
+<meta property="og:image" content="https://sarthiitech.co.in/assets/icon.png">
 <meta name="theme-color" content="#080b12">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -321,7 +327,6 @@ footer{border-top:1px solid var(--line);padding:90px 0 30px;background:linear-gr
 <div class="vign" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
-<div class="draft">This website is under development. Some details are still being finalised.</div>
 <header id="hdr"><div class="wrap">
 <a class="brand" href="#home" aria-label="SarthiiTECH Solutions, home"><img src="assets/icon.png" alt=""><span>SarthiiTECH <small>Solutions</small></span></a>
 <button id="menu" aria-expanded="false" aria-controls="nav"><span>Menu</span><i></i></button>
@@ -541,7 +546,7 @@ footer{border-top:1px solid var(--line);padding:90px 0 30px;background:linear-gr
 <!-- TERMS -->
 <section class="page" id="p-terms" data-shape="6"><div class="band" style="padding-top:110px"><div class="wrap prose legal panel" style="max-width:900px">
 <h2>Internship Program Terms and Conditions</h2>
-<div class="note"><span class="tbd">DRAFT</span> To be reviewed before publishing. Last updated: [date of publishing].</div>
+<div class="note">Last updated: 1 January 2027.</div>
 <p>These terms apply to the internship and training program ("Program") run by SarthiiTECH Solutions ("SarthiiTECH", "we"). By accepting an offer letter you agree to them. Please read them before you join or pay anything.</p>
 <h3>1. What the Program is</h3>
 <p>A virtual, project-based training program. You work on an assigned software project with training sessions, mentor support and code review. There is no stipend. We do not promise a job, placement, pre-placement offer, academic credit or any government recognition.</p>
@@ -576,7 +581,7 @@ footer{border-top:1px solid var(--line);padding:90px 0 30px;background:linear-gr
 <!-- REFUND -->
 <section class="page" id="p-refund" data-shape="6"><div class="band" style="padding-top:110px"><div class="wrap prose legal panel" style="max-width:900px">
 <h2>Refund Policy</h2>
-<div class="note"><span class="tbd">DRAFT</span> Applies only once a fee is introduced. Shown before any payment.</div>
+<div class="note">Applies only once a fee is introduced. Shown before any payment.</div>
 <ol>
 <li><strong>Within 7 days of the start date:</strong> full refund if you withdraw, no questions asked.</li>
 <li><strong>If we cancel or do not deliver the Program:</strong> full refund, whenever it happens.</li>
@@ -589,7 +594,7 @@ footer{border-top:1px solid var(--line);padding:90px 0 30px;background:linear-gr
 <!-- PRIVACY -->
 <section class="page" id="p-privacy" data-shape="6"><div class="band" style="padding-top:110px"><div class="wrap prose legal panel" style="max-width:900px">
 <h2>Privacy Notice</h2>
-<div class="note"><span class="tbd">DRAFT</span> To be reviewed before publishing.</div>
+<div class="note">Last updated: 1 January 2027.</div>
 <h3>What we collect</h3>
 <p>Name, email, phone number, college, course and year, skills, GitHub or portfolio links, and your project work. For payments: amount, date, transaction ID and receipt number. We do not collect Aadhaar, bank passwords or card details.</p>
 <h3>Why</h3>
@@ -961,7 +966,7 @@ function intro(){
   .add(()=>{pre.remove();if(GL){gsap.to(GL.introA,{v:1,duration:2.2,ease:'power2.out'});if(isHome){GL.U.uScat.value=1.2;gsap.to(GL.U.uScat,{value:0,duration:2.6,ease:'expo.out'});GL.morph(0,2.6);setTimeout(()=>{GL.lock=false;pickZone()},2700)}}},'-=.6')
   .fromTo($$('.hl .line-mask>span',sec),{yPercent:110},{yPercent:0,duration:1.4,ease:'expo.out',stagger:.09},'-=.55')
   .fromTo($$('.hero .rv,.ph .rv',sec),{opacity:0,y:40},{opacity:1,y:0,duration:1.1,ease:'power3.out',stagger:.12},'-=1')
-  .fromTo('#hdr .wrap>*,.draft',{opacity:0,y:-20},{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.06},'-=1.2');
+  .fromTo('#hdr .wrap>*',{opacity:0,y:-20},{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.06},'-=1.2');
  ready.then(()=>tl.play());
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',intro);else intro();
