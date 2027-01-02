@@ -1,6 +1,7 @@
 # Changelog
 
 ## v5, 24 Dec 2026 (live)
+- 2 Jan 2027: fixed phone glitch in the hero where two rotating words showed on top of each other (gradient now on each word; rotation runs on the animation clock).
 - 1 Jan 2027: "Internships" menu renamed to "Career". Career page shows the program fee (1 month ₹299, 45 days ₹449, 2 months ₹599, 3 months ₹799, 6 months ₹1,499 in two parts), what it covers and refund rules, with a clear line that it is a paid training program, not a job. Apply form shows the fee for the chosen duration. Terms/Refund/FAQ updated to match (no live classes, no attendance rule, final project review). Ported from PR #1 into the v5 design.
 - 1 Jan 2027: live on https://sarthiitech.co.in (GitHub Pages custom domain, HTTPS). Removed the "under development" banner and the DRAFT tags on Terms/Refund/Privacy (Last updated: 1 January 2027). Added canonical/og tags, robots.txt and sitemap.xml.
 - 25 Dec: own visit counter at the bottom of the footer: flag + number per country, +1 on every visit and refresh. Country comes from the browser time zone; no IP is stored and no third party is used. Flags are self-hosted (flag-icons, MIT, in assets/flags/). Counts are kept by the Apps Script (doGet ?action=hit). at the bottom of the footer, in the site's dark colours. Privacy Notice explains that Flag Counter receives the visitor's IP to count visits.

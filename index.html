@@ -101,7 +101,7 @@ main,footer{position:relative;z-index:2}
 .hero{min-height:calc(100svh - 108px);display:flex;flex-direction:column;justify-content:flex-end;padding:40px 0 34px}
 .hero h1{font-size:clamp(52px,8.4vw,128px);line-height:.94;letter-spacing:-.04em;max-width:11.5em}
 .hero h1 .serif{font-size:1.06em;letter-spacing:-.02em}
-.rot{display:inline-grid;vertical-align:bottom}.rot>span{grid-area:1/1;white-space:nowrap}
+.rot{display:inline-grid;vertical-align:bottom}.rot>span{grid-area:1/1;white-space:nowrap;padding:0 .12em .06em 0;margin-right:-.12em}
 .hero .sub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
 .hero .lead{max-width:34em;color:#c4c9cd;font-size:18px;margin:0}
 .hero .meta{display:flex;justify-content:space-between;margin-top:46px;font:500 11.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
@@ -342,7 +342,7 @@ footer{border-top:1px solid var(--line);padding:90px 0 30px;background:linear-gr
 <section class="page on" id="p-home">
 
 <div class="hero wrap" data-shape="0">
-<h1 class="hl"><span class="line-mask"><span>We build</span></span><span class="line-mask"><span><span class="rot serif gt" id="rot"><span>websites,</span><span>web apps,</span><span>mobile apps,</span><span>AI tools,</span><span>dashboards,</span></span></span></span><span class="line-mask"><span>and the developers</span></span><span class="line-mask"><span>of tomorrow.</span></span></h1>
+<h1 class="hl"><span class="line-mask"><span>We build</span></span><span class="line-mask"><span><span class="rot serif" id="rot"><span class="gt">websites,</span><span class="gt">web apps,</span><span class="gt">mobile apps,</span><span class="gt">AI tools,</span><span class="gt">dashboards,</span></span></span></span><span class="line-mask"><span>and the developers</span></span><span class="line-mask"><span>of tomorrow.</span></span></h1>
 <div class="sub">
 <p class="lead rv">SarthiiTECH is an Indian IT company. We build websites, web and mobile apps, and data and AI solutions, and we run a virtual, project-based internship program where students learn by building real software, with a final project review.</p>
 <div class="row rv"><a class="btn mag" href="#services">Our services <i>→</i></a><a class="btn ghost mag" href="#apply">Apply for internship <i>→</i></a></div>
@@ -780,9 +780,14 @@ $$('.wfill').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.node
 (()=>{const r=$('#rot');if(!r)return;const items=$$('span',r);let k=0;
 if(!hasG||RM){items.forEach((s,i)=>s.style.visibility=i?'hidden':'visible');return}
 gsap.set(items,{yPercent:110,autoAlpha:0});gsap.set(items[0],{yPercent:0,autoAlpha:1});
-setInterval(()=>{if(document.hidden)return;const a=items[k];k=(k+1)%items.length;const b=items[k];
-gsap.to(a,{yPercent:-110,autoAlpha:0,duration:.9,ease:'power3.inOut'});
-gsap.fromTo(b,{yPercent:110,autoAlpha:0},{yPercent:0,autoAlpha:1,duration:.9,ease:'power3.inOut'})},2600)})();
+// runs on GSAP's own clock (pauses with the page), and clears any unfinished tween first,
+// so two words can never end up shown on top of each other
+const next=()=>{const a=items[k];k=(k+1)%items.length;const b=items[k];
+ gsap.killTweensOf(items);items.forEach(s=>{if(s!==a&&s!==b)gsap.set(s,{yPercent:110,autoAlpha:0})});
+ gsap.fromTo(a,{yPercent:0,autoAlpha:1},{yPercent:-110,autoAlpha:0,duration:.9,ease:'power3.inOut'});
+ gsap.fromTo(b,{yPercent:110,autoAlpha:0},{yPercent:0,autoAlpha:1,duration:.9,ease:'power3.inOut'});
+ gsap.delayedCall(2.6,next)};
+gsap.delayedCall(2.6,next)})();
 
 /* ================= smooth scroll ================= */
 let lenis=null;
